@@ -1,11 +1,13 @@
 services:
   arm-test:
-    platform: linux/arm64
     build:
       context: .
       dockerfile: Dockerfile
-    working_dir: /workspace
     volumes:
-      - "./test programs:/workspace/test programs"
+      - type: bind
+        source: ./test programs
+        target: /workspace/test programs
+        bind:
+          create_host_path: false
     stdin_open: true
     tty: true

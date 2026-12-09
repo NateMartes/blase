@@ -1,4 +1,7 @@
 .git
+.agents
+.aws
+.codex
 *.o
 *.a
 *.so
@@ -6,4 +9,7 @@
 bc
 testlexer
 testparser
-test programs/bin
+/lex.yy.c
+/parser.tab.c
+/parser.tab.h
+/test programs/
