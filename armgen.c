@@ -58,6 +58,7 @@ static void gen_epilogue(symtab *st) {
   emit1(".section", " .rodata");
   printf("wfmt:   .string \"%%8ld\"\n");
   printf("wlfmt:  .string \"\\n\"\n");
+  printf("rdfmt:  .string \"%%ld\"");
 }
 
 static void gen_binary(quad *q) {
@@ -188,6 +189,12 @@ static void gen_label(quad *q) {
   emitl(q->result->rand);
 }
 
+static void gen_read(quad *q) {
+  emit2("adr", "x0", "rdfmt");
+  emit2imm("ldr", "x1", q->result->rand);
+  emit1("bl", "scanf");
+}
+
 static void gen_quad(quad *q) {
   switch(q->opcode) {
   case OP_LABEL: gen_label(q); break;
@@ -202,6 +209,7 @@ static void gen_quad(quad *q) {
     case OP_PUT:   gen_put(q);  break;
     case OP_PUTLN: gen_putln(q);  break;
     case OP_MOV:   gen_mov(q);    break;
+    case OP_READ:  gen_read(q);   break;
     case OP_NOOP: break;
     default:       assert(false && "invalid opcode");
     }

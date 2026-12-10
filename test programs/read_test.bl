@@ -1,0 +1,9 @@
+program x;
+var
+ x: integer;
+ y: integer;
+begin
+	read(x);
+	read(y);
+	writeln(x + y)
+end.

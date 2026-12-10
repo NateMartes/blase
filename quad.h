@@ -5,7 +5,7 @@
 
 #define OPCODES  X(ADD) X(SUB) X(MUL) X(DIV) X(MOD) X(NEG) X(PUT) X(PUTLN) \
                  X(MOV) X(JMP) X(JLT) X(JLE) X(JGT) X(JGE) X(JEQ) X(JNE) \
-                 X(NOOP) X(LABEL)
+                 X(NOOP) X(LABEL) X(READ)
 
 typedef enum {
 #define X(Y) OP_##Y,

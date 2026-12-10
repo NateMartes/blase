@@ -76,10 +76,11 @@ extern int yydebug;
     ELSE = 277,                    /* "else"  */
     BEEGIN = 278,                  /* "begin"  */
     END = 279,                     /* "end"  */
-    PROGRAM = 280,                 /* "program"  */
-    INTEGER = 281,                 /* "integer"  */
-    BOOLEAN = 282,                 /* "boolean"  */
-    VAR = 283                      /* "var"  */
+    READ = 280,                    /* "read"  */
+    PROGRAM = 281,                 /* "program"  */
+    INTEGER = 282,                 /* "integer"  */
+    BOOLEAN = 283,                 /* "boolean"  */
+    VAR = 284                      /* "var"  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -101,7 +102,7 @@ union YYSTYPE
   long constant;
   void *none;
 
-#line 105 "parser.tab.h"
+#line 106 "parser.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

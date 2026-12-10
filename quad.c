@@ -30,6 +30,7 @@ void quad_print(quad q) {
   case OP_LABEL: printf("%s:\n", addr_tostr(q.result)); break;
   case OP_PUT:   printf("put %s\n", addr_tostr(q.left)); break;
   case OP_PUTLN: printf("putln\n"); break;
+  case OP_READ:  printf("read %s\n", addr_tostr(q.result)); break;
   case OP_NOOP:  printf("noop\n"); break;
   default: assert(false && "invalid opcode");
   }

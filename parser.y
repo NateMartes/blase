@@ -51,6 +51,7 @@
 %token ELSE "else"
 %token BEEGIN "begin"
 %token END "end"
+%token READ "read"
 %token PROGRAM "program"
 %token INTEGER "integer"
 %token BOOLEAN "boolean"
@@ -58,7 +59,7 @@
 
 %type <none> program
 %type <expr> expr simple_expr term factor rel_expr or_expr and_expr
-%type <stmt> stmt assign_stmt write_stmt writeln_stmt if_stmt while_stmt cmpd_stmt
+%type <stmt> stmt assign_stmt write_stmt writeln_stmt if_stmt while_stmt cmpd_stmt read_stmt
 %type <type_decl> type_decl
 %type <type> type
 %type <list> stmt_list type_decls type_decl_list id_list
@@ -106,6 +107,7 @@ stmt :
 | if_stmt
 | while_stmt
 | cmpd_stmt
+| read_stmt
 ;
 
 assign_stmt :
@@ -132,6 +134,10 @@ while_stmt :
 
 cmpd_stmt :
   "begin" stmt_list "end" { $$ = cmpd_stmt_new($2); }
+;
+
+read_stmt :
+  "read" '(' IDENTIFIER ')' { $$ = read_stmt_new(var_expr_new($3)); }
 ;
 
 expr :

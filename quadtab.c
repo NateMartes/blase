@@ -265,6 +265,11 @@ static void gen_cmpd_stmt(quadtab *qt, symtab *st, stmt *s) {
   gen_stmt_list(qt, st, s->cmpdbody);
 }
 
+static void gen_read_stmt(quadtab *qt, symtab *st, stmt *s) {
+  symbol* var = symtab_lookup(st, s->var->name);
+  add_quad(qt, OP_READ, var->addr, NULL, NULL);
+}
+
 static void gen_stmt(quadtab *qt, symtab *st, stmt *s) {
   switch(s->tag) {
   case S_ASSIGN: gen_assign_stmt(qt, st, s); break;
@@ -273,6 +278,7 @@ static void gen_stmt(quadtab *qt, symtab *st, stmt *s) {
   case S_IF: gen_if_stmt(qt, st, s); break;
   case S_WHILE: gen_while_stmt(qt, st, s); break;
   case S_CMPD: gen_cmpd_stmt(qt, st, s); break;
+  case S_READ: gen_read_stmt(qt, st, s); break;
   default: assert(false && "Invalid statement tag");
   }
 }

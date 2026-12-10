@@ -34,6 +34,7 @@ while         { return WHILE; }
 do            { return DO; }
 begin         { return BEEGIN; }
 end           { return END; }
+read          { return READ; }
 program       { return PROGRAM; }
 integer       { return INTEGER; }
 boolean       { return BOOLEAN; }
