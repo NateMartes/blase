@@ -30,6 +30,10 @@ writeln       { return WRITELN; }
 if            { return IF; }
 then          { return THEN; }
 else          { return ELSE; }
+for           { return FOR; }
+to            { return TO; }
+downto        { return DOWNTO; }
+by            { return BY; }
 while         { return WHILE; }
 do            { return DO; }
 begin         { return BEEGIN; }

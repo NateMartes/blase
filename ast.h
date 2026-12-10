@@ -1,14 +1,15 @@
 #ifndef AST_H
 #define AST_H
 
-#include <stdint.h>
 #include "pool.h"
 #include "type.h"
+#include <stdbool.h>
+#include <stdint.h>
 
 #define E_TAGS X(INT_CONST) X(BOOL_CONST) X(VAR) X(BINARY) X(UNARY)
 
 typedef enum {
-#define X(Y) E_##Y, 
+#define X(Y) E_##Y,
   E_TAGS
 #undef X
 } etag;
@@ -25,7 +26,9 @@ typedef enum {
 
 extern char *unames[];
 
-#define BOPS X(ADD) X(SUB) X(MUL) X(DIV) X(MOD) X(LT) X(LE) X(GT) X(GE) X(EQ) X(NE) X(AND) X(OR)
+#define BOPS                                                                   \
+  X(ADD)                                                                       \
+  X(SUB) X(MUL) X(DIV) X(MOD) X(LT) X(LE) X(GT) X(GE) X(EQ) X(NE) X(AND) X(OR)
 
 typedef enum {
 #define X(Y) B_##Y,
@@ -78,7 +81,8 @@ expr *unary_expr_new(uop uop, expr *rand);
 expr *binary_expr_new(bop bop, expr *lrand, expr *rrand);
 void print_expr(expr *e);
 
-#define S_TAGS X(ASSIGN) X(WRITE) X(WRITELN) X(IF) X(WHILE) X(CMPD) X(READ)
+#define S_TAGS                                                                 \
+  X(ASSIGN) X(WRITE) X(WRITELN) X(IF) X(FOR) X(WHILE) X(CMPD) X(READ)
 
 typedef enum {
 #define X(Y) S_##Y,
@@ -115,6 +119,15 @@ typedef struct stmt {
       expr *iftest;
       struct stmt *ifbody;
       struct stmt *elsebody;
+    };
+    // for
+    struct {
+      expr *control_var;
+      expr *low;
+      expr *high;
+      expr *incr;
+      struct stmt *body;
+      bool going_up;
     };
     // while
     struct {
@@ -153,6 +166,8 @@ stmt *assign_stmt_new(string lval, expr *rval);
 stmt *write_stmt_new(expr *arg);
 stmt *writeln_stmt_new(expr *arg);
 stmt *if_stmt_new(expr *iftest, stmt *ifbody, stmt *elsebody);
+stmt *for_stmt_new(expr *control_var, expr *low, expr *high, expr *incr,
+                   stmt *body, bool going_up);
 stmt *while_stmt_new(expr *whiletest, stmt *whilebody);
 stmt *cmpd_stmt_new(list *cmpdbody);
 stmt *read_stmt_new(expr *var);

@@ -1,11 +1,11 @@
-#include <stdlib.h>
-#include <stdio.h>
-#include <stdbool.h>
+#include "typecheck.h"
 #include "assert.h"
 #include "ast.h"
 #include "symtab.h"
 #include "type.h"
-#include "typecheck.h"
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 static bool error = false;
 
@@ -19,9 +19,9 @@ static void declare_symbols(symtab *st, list *decls) {
       symbol *sym = symtab_lookup(st, var);
       if (sym == NULL) {
         symtab_store(st, var, symbol_new(var, type, mem_addr_new(var)));
-      }
-      else {
-        fprintf(stderr, "duplicate type declaration %s at line %d\n", var, decl->lineno);
+      } else {
+        fprintf(stderr, "duplicate type declaration %s at line %d\n", var,
+                decl->lineno);
         error = true;
       }
       vars = cdr(vars);
@@ -86,7 +86,7 @@ static type *typecheck_binary_expr(symtab *st, expr *e) {
 static type *typecheck_unary_expr(symtab *st, expr *e) {
   type *t = typecheck_expr(st, e->rand);
   switch (e->uop) {
-  case U_PLUS: 
+  case U_PLUS:
   case U_MINUS:
     if (t->tag != T_INTEGER) {
       fprintf(stderr, "type mismatch at line %d\n", e->lineno);
@@ -98,8 +98,7 @@ static type *typecheck_unary_expr(symtab *st, expr *e) {
       fprintf(stderr, "type mismatch at line %d\n", e->lineno);
       error = true;
       return e->type = type_new(T_BOOLEAN);
-    }
-    else {
+    } else {
       return type_new(T_BOOLEAN);
     }
   default:
@@ -109,12 +108,18 @@ static type *typecheck_unary_expr(symtab *st, expr *e) {
 
 static type *typecheck_expr(symtab *st, expr *e) {
   switch (e->tag) {
-  case E_INT_CONST: return typecheck_int_const_expr(st, e);
-  case E_BOOL_CONST: return typecheck_bool_const_expr(st, e);
-  case E_VAR: return typecheck_var_expr(st, e);
-  case E_BINARY: return typecheck_binary_expr(st, e);
-  case E_UNARY: return typecheck_unary_expr(st, e);
-  default: assert(false && "invalid expression tag");
+  case E_INT_CONST:
+    return typecheck_int_const_expr(st, e);
+  case E_BOOL_CONST:
+    return typecheck_bool_const_expr(st, e);
+  case E_VAR:
+    return typecheck_var_expr(st, e);
+  case E_BINARY:
+    return typecheck_binary_expr(st, e);
+  case E_UNARY:
+    return typecheck_unary_expr(st, e);
+  default:
+    assert(false && "invalid expression tag");
   }
 }
 
@@ -138,7 +143,8 @@ static void typecheck_write_stmt(symtab *st, stmt *s) {
 }
 
 static void typecheck_writeln_stmt(symtab *st, stmt *s) {
-  if (s->arg != NULL) typecheck_write_stmt(st, s);
+  if (s->arg != NULL)
+    typecheck_write_stmt(st, s);
 }
 
 static void typecheck_if_stmt(symtab *st, stmt *s) {
@@ -150,7 +156,42 @@ static void typecheck_if_stmt(symtab *st, stmt *s) {
   typecheck_stmt(st, s->ifbody);
   if (s->elsebody != NULL) {
     typecheck_stmt(st, s->elsebody);
-  }    
+  }
+}
+
+static void typecheck_for_stmt(symtab *st, stmt *s) {
+  type *var_type = typecheck_expr(st, s->control_var);
+  if (var_type->tag != T_INTEGER) {
+    fprintf(stderr,
+            "type mismatch at line %d: control variable should be an integer\n",
+            s->lineno);
+    error = true;
+  }
+
+  type *low_type = typecheck_expr(st, s->low);
+  if (low_type->tag != T_INTEGER) {
+    fprintf(stderr,
+            "type mismatch at line %d: initial value should be an integer\n",
+            s->lineno);
+    error = true;
+  }
+
+  type *high_type = typecheck_expr(st, s->high);
+  if (high_type->tag != T_INTEGER) {
+    fprintf(stderr, "type mismatch at line %d: bound should be an integer\n",
+            s->lineno);
+    error = true;
+  }
+
+  type *incr_type = typecheck_expr(st, s->incr);
+  if (incr_type->tag != T_INTEGER) {
+    fprintf(stderr,
+            "type mismatch at line %d: increment value should be an integer\n",
+            s->lineno);
+    error = true;
+  }
+
+  typecheck_stmt(st, s->body);
 }
 
 static void typecheck_while_stmt(symtab *st, stmt *s) {
@@ -183,14 +224,32 @@ static void typecheck_read_stmt(symtab *st, stmt *s) {
 
 static void typecheck_stmt(symtab *st, stmt *s) {
   switch (s->tag) {
-  case S_ASSIGN: typecheck_assign_stmt(st, s); break;
-  case S_WRITE: typecheck_write_stmt(st, s); break;
-  case S_WRITELN: typecheck_writeln_stmt(st, s); break;
-  case S_IF: typecheck_if_stmt(st, s); break;
-  case S_WHILE: typecheck_while_stmt(st, s); break;
-  case S_CMPD: typecheck_cmpd_stmt(st, s); break;
-  case S_READ: typecheck_read_stmt(st, s); break;
-  default: assert(false && "invalid statement tag");
+  case S_ASSIGN:
+    typecheck_assign_stmt(st, s);
+    break;
+  case S_WRITE:
+    typecheck_write_stmt(st, s);
+    break;
+  case S_WRITELN:
+    typecheck_writeln_stmt(st, s);
+    break;
+  case S_IF:
+    typecheck_if_stmt(st, s);
+    break;
+  case S_FOR:
+    typecheck_for_stmt(st, s);
+    break;
+  case S_WHILE:
+    typecheck_while_stmt(st, s);
+    break;
+  case S_CMPD:
+    typecheck_cmpd_stmt(st, s);
+    break;
+  case S_READ:
+    typecheck_read_stmt(st, s);
+    break;
+  default:
+    assert(false && "invalid statement tag");
   }
 }
 

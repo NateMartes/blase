@@ -135,48 +135,53 @@ enum yysymbol_kind_t
   YYSYMBOL_24_ = 24,                       /* '='  */
   YYSYMBOL_25_ = 25,                       /* '<'  */
   YYSYMBOL_26_ = 26,                       /* '>'  */
-  YYSYMBOL_WHILE = 27,                     /* "while"  */
-  YYSYMBOL_DO = 28,                        /* "do"  */
-  YYSYMBOL_IF = 29,                        /* "if"  */
-  YYSYMBOL_THEN = 30,                      /* "then"  */
-  YYSYMBOL_ELSE = 31,                      /* "else"  */
-  YYSYMBOL_BEEGIN = 32,                    /* "begin"  */
-  YYSYMBOL_END = 33,                       /* "end"  */
-  YYSYMBOL_READ = 34,                      /* "read"  */
-  YYSYMBOL_PROGRAM = 35,                   /* "program"  */
-  YYSYMBOL_INTEGER = 36,                   /* "integer"  */
-  YYSYMBOL_BOOLEAN = 37,                   /* "boolean"  */
-  YYSYMBOL_VAR = 38,                       /* "var"  */
-  YYSYMBOL_39_ = 39,                       /* '.'  */
-  YYSYMBOL_40_ = 40,                       /* ':'  */
-  YYSYMBOL_41_ = 41,                       /* ','  */
-  YYSYMBOL_YYACCEPT = 42,                  /* $accept  */
-  YYSYMBOL_program = 43,                   /* program  */
-  YYSYMBOL_type_decls = 44,                /* type_decls  */
-  YYSYMBOL_type_decl_list = 45,            /* type_decl_list  */
-  YYSYMBOL_type_decl = 46,                 /* type_decl  */
-  YYSYMBOL_id_list = 47,                   /* id_list  */
-  YYSYMBOL_type = 48,                      /* type  */
-  YYSYMBOL_stmt_list = 49,                 /* stmt_list  */
-  YYSYMBOL_stmt = 50,                      /* stmt  */
-  YYSYMBOL_assign_stmt = 51,               /* assign_stmt  */
-  YYSYMBOL_write_stmt = 52,                /* write_stmt  */
-  YYSYMBOL_writeln_stmt = 53,              /* writeln_stmt  */
-  YYSYMBOL_if_stmt = 54,                   /* if_stmt  */
-  YYSYMBOL_while_stmt = 55,                /* while_stmt  */
-  YYSYMBOL_cmpd_stmt = 56,                 /* cmpd_stmt  */
-  YYSYMBOL_read_stmt = 57,                 /* read_stmt  */
-  YYSYMBOL_expr = 58,                      /* expr  */
-  YYSYMBOL_rel_expr = 59,                  /* rel_expr  */
-  YYSYMBOL_and_expr = 60,                  /* and_expr  */
-  YYSYMBOL_or_expr = 61,                   /* or_expr  */
-  YYSYMBOL_simple_expr = 62,               /* simple_expr  */
-  YYSYMBOL_add_op = 63,                    /* add_op  */
-  YYSYMBOL_term = 64,                      /* term  */
-  YYSYMBOL_mult_op = 65,                   /* mult_op  */
-  YYSYMBOL_un_op = 66,                     /* un_op  */
-  YYSYMBOL_factor = 67,                    /* factor  */
-  YYSYMBOL_empty = 68                      /* empty  */
+  YYSYMBOL_FOR = 27,                       /* "for"  */
+  YYSYMBOL_TO = 28,                        /* "to"  */
+  YYSYMBOL_DOWNTO = 29,                    /* "downto"  */
+  YYSYMBOL_BY = 30,                        /* "by"  */
+  YYSYMBOL_WHILE = 31,                     /* "while"  */
+  YYSYMBOL_DO = 32,                        /* "do"  */
+  YYSYMBOL_IF = 33,                        /* "if"  */
+  YYSYMBOL_THEN = 34,                      /* "then"  */
+  YYSYMBOL_ELSE = 35,                      /* "else"  */
+  YYSYMBOL_BEEGIN = 36,                    /* "begin"  */
+  YYSYMBOL_END = 37,                       /* "end"  */
+  YYSYMBOL_READ = 38,                      /* "read"  */
+  YYSYMBOL_PROGRAM = 39,                   /* "program"  */
+  YYSYMBOL_INTEGER = 40,                   /* "integer"  */
+  YYSYMBOL_BOOLEAN = 41,                   /* "boolean"  */
+  YYSYMBOL_VAR = 42,                       /* "var"  */
+  YYSYMBOL_43_ = 43,                       /* '.'  */
+  YYSYMBOL_44_ = 44,                       /* ':'  */
+  YYSYMBOL_45_ = 45,                       /* ','  */
+  YYSYMBOL_YYACCEPT = 46,                  /* $accept  */
+  YYSYMBOL_program = 47,                   /* program  */
+  YYSYMBOL_type_decls = 48,                /* type_decls  */
+  YYSYMBOL_type_decl_list = 49,            /* type_decl_list  */
+  YYSYMBOL_type_decl = 50,                 /* type_decl  */
+  YYSYMBOL_id_list = 51,                   /* id_list  */
+  YYSYMBOL_type = 52,                      /* type  */
+  YYSYMBOL_stmt_list = 53,                 /* stmt_list  */
+  YYSYMBOL_stmt = 54,                      /* stmt  */
+  YYSYMBOL_assign_stmt = 55,               /* assign_stmt  */
+  YYSYMBOL_write_stmt = 56,                /* write_stmt  */
+  YYSYMBOL_writeln_stmt = 57,              /* writeln_stmt  */
+  YYSYMBOL_if_stmt = 58,                   /* if_stmt  */
+  YYSYMBOL_for_stmt = 59,                  /* for_stmt  */
+  YYSYMBOL_while_stmt = 60,                /* while_stmt  */
+  YYSYMBOL_cmpd_stmt = 61,                 /* cmpd_stmt  */
+  YYSYMBOL_read_stmt = 62,                 /* read_stmt  */
+  YYSYMBOL_expr = 63,                      /* expr  */
+  YYSYMBOL_rel_expr = 64,                  /* rel_expr  */
+  YYSYMBOL_and_expr = 65,                  /* and_expr  */
+  YYSYMBOL_or_expr = 66,                   /* or_expr  */
+  YYSYMBOL_simple_expr = 67,               /* simple_expr  */
+  YYSYMBOL_add_op = 68,                    /* add_op  */
+  YYSYMBOL_term = 69,                      /* term  */
+  YYSYMBOL_mult_op = 70,                   /* mult_op  */
+  YYSYMBOL_un_op = 71,                     /* un_op  */
+  YYSYMBOL_factor = 72,                    /* factor  */
+  YYSYMBOL_empty = 73                      /* empty  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -504,19 +509,19 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  4
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   92
+#define YYLAST   110
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  42
+#define YYNTOKENS  46
 /* YYNNTS -- Number of nonterminals.  */
-#define YYNNTS  27
+#define YYNNTS  28
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  60
+#define YYNRULES  65
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  105
+#define YYNSTATES  126
 
 /* YYMAXUTOK -- Last valid token kind.  */
-#define YYMAXUTOK   284
+#define YYMAXUTOK   288
 
 
 /* YYTRANSLATE(TOKEN-NUM) -- Symbol number corresponding to TOKEN-NUM
@@ -534,8 +539,8 @@ static const yytype_int8 yytranslate[] =
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-      18,    19,    23,    21,    41,    22,    39,     2,     2,     2,
-       2,     2,     2,     2,     2,     2,     2,     2,    40,    20,
+      18,    19,    23,    21,    45,    22,    43,     2,     2,     2,
+       2,     2,     2,     2,     2,     2,     2,     2,    44,    20,
       25,    24,    26,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
@@ -558,20 +563,20 @@ static const yytype_int8 yytranslate[] =
        2,     2,     2,     2,     2,     2,     1,     2,     3,     4,
        5,     6,     7,     8,     9,    10,    11,    12,    13,    14,
       15,    16,    17,    27,    28,    29,    30,    31,    32,    33,
-      34,    35,    36,    37,    38
+      34,    35,    36,    37,    38,    39,    40,    41,    42
 };
 
 #if YYDEBUG
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_uint8 yyrline[] =
 {
-       0,    71,    71,    75,    76,    80,    81,    85,    89,    90,
-      94,    95,    99,   100,   104,   105,   106,   107,   108,   109,
-     110,   114,   118,   122,   123,   127,   128,   132,   136,   140,
-     144,   148,   149,   150,   151,   152,   153,   154,   158,   159,
-     163,   164,   168,   169,   173,   174,   178,   179,   183,   184,
-     185,   189,   190,   191,   195,   196,   197,   198,   199,   200,
-     203
+       0,    75,    75,    79,    80,    84,    85,    89,    93,    94,
+      98,    99,   103,   104,   108,   109,   110,   111,   112,   113,
+     114,   115,   119,   123,   127,   128,   132,   133,   137,   138,
+     139,   140,   144,   148,   152,   156,   160,   161,   162,   163,
+     164,   165,   166,   170,   171,   175,   176,   180,   181,   185,
+     186,   190,   191,   195,   196,   197,   201,   202,   203,   207,
+     208,   209,   210,   211,   212,   215
 };
 #endif
 
@@ -591,14 +596,15 @@ static const char *const yytname[] =
   "\"writeln\"", "\"div\"", "\"mod\"", "IDENTIFIER", "INT_CONST",
   "\"and\"", "\"or\"", "\"not\"", "\"true\"", "\"false\"", "\"<=\"",
   "\">=\"", "\"<>\"", "'('", "')'", "';'", "'+'", "'-'", "'*'", "'='",
-  "'<'", "'>'", "\"while\"", "\"do\"", "\"if\"", "\"then\"", "\"else\"",
-  "\"begin\"", "\"end\"", "\"read\"", "\"program\"", "\"integer\"",
-  "\"boolean\"", "\"var\"", "'.'", "':'", "','", "$accept", "program",
-  "type_decls", "type_decl_list", "type_decl", "id_list", "type",
-  "stmt_list", "stmt", "assign_stmt", "write_stmt", "writeln_stmt",
-  "if_stmt", "while_stmt", "cmpd_stmt", "read_stmt", "expr", "rel_expr",
-  "and_expr", "or_expr", "simple_expr", "add_op", "term", "mult_op",
-  "un_op", "factor", "empty", YY_NULLPTR
+  "'<'", "'>'", "\"for\"", "\"to\"", "\"downto\"", "\"by\"", "\"while\"",
+  "\"do\"", "\"if\"", "\"then\"", "\"else\"", "\"begin\"", "\"end\"",
+  "\"read\"", "\"program\"", "\"integer\"", "\"boolean\"", "\"var\"",
+  "'.'", "':'", "','", "$accept", "program", "type_decls",
+  "type_decl_list", "type_decl", "id_list", "type", "stmt_list", "stmt",
+  "assign_stmt", "write_stmt", "writeln_stmt", "if_stmt", "for_stmt",
+  "while_stmt", "cmpd_stmt", "read_stmt", "expr", "rel_expr", "and_expr",
+  "or_expr", "simple_expr", "add_op", "term", "mult_op", "un_op", "factor",
+  "empty", YY_NULLPTR
 };
 
 static const char *
@@ -608,7 +614,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-70)
+#define YYPACT_NINF (-72)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -622,17 +628,19 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int8 yypact[] =
 {
-     -21,    11,    20,     1,   -70,   -13,    22,    -4,   -70,     6,
-     -70,    22,    -7,    -3,    18,    22,   -70,   -28,    40,    41,
-      58,    42,    42,    44,    35,    49,   -70,   -70,   -70,   -70,
-     -70,   -70,   -70,   -70,   -70,   -70,   -70,    53,    42,    27,
-      42,   -70,   -70,   -70,   -70,   -70,    42,   -70,   -70,   -70,
-      60,    -1,    50,     0,    42,   -70,    -8,    69,   -70,    -3,
-     -70,    59,    68,   -70,    61,   -70,    62,    42,    42,    -3,
-      42,    42,    42,   -70,   -70,    42,    42,    42,    42,   -70,
-     -70,   -70,    42,   -70,    -3,    63,   -70,   -70,   -70,   -70,
-     -70,    60,   -70,    21,    21,    21,    21,    21,    21,     0,
-     -70,    52,   -70,    -3,   -70
+     -30,    13,    25,    11,   -72,     3,    50,    36,   -72,    16,
+     -72,    50,    30,    -1,    35,    50,   -72,     0,    61,    65,
+      81,    77,    68,    68,    69,    51,    71,   -72,   -72,   -72,
+     -72,   -72,   -72,   -72,   -72,   -72,   -72,   -72,   -72,    72,
+      68,    41,    68,    90,   -72,   -72,   -72,   -72,   -72,    68,
+     -72,   -72,   -72,    84,     1,    -2,     4,    68,   -72,    -5,
+      87,   -72,    -1,   -72,    78,    85,   -72,    79,   -72,    68,
+      80,    68,    68,    -1,    68,    68,    68,   -72,   -72,    68,
+      68,    68,    68,   -72,   -72,   -72,    68,   -72,    -1,    82,
+     -72,   -72,   -72,    14,   -72,   -72,    84,   -72,    26,    26,
+      26,    26,    26,    26,     4,   -72,    67,   -72,    68,    68,
+      -1,   -14,     6,   -72,    68,    -1,    68,    -1,    73,   -72,
+      74,   -72,    -1,    -1,   -72,   -72
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -640,33 +648,35 @@ static const yytype_int8 yypact[] =
    means the default is an error.  */
 static const yytype_int8 yydefact[] =
 {
-       0,     0,     0,     0,     1,    60,     0,     0,     4,     9,
+       0,     0,     0,     0,     1,    65,     0,     0,     4,     9,
        3,     6,     0,     0,     0,     0,     5,     0,     0,     0,
-       0,     0,     0,     0,     0,    13,    14,    15,    16,    17,
-      18,    19,    20,     2,     8,    10,    11,     0,     0,     0,
-       0,    54,    55,    53,    56,    57,     0,    51,    52,    39,
-      41,     0,    37,    43,     0,    47,     0,     0,    28,     0,
-       7,     0,    30,    24,     0,    21,     0,     0,     0,     0,
-       0,     0,     0,    44,    45,     0,     0,     0,     0,    49,
-      50,    48,     0,    58,     0,     0,    12,    22,    23,    59,
-      38,    40,    27,    33,    34,    36,    35,    31,    32,    42,
-      46,    25,    29,     0,    26
+       0,     0,     0,     0,     0,     0,    13,    14,    15,    16,
+      17,    18,    19,    20,    21,     2,     8,    10,    11,     0,
+       0,     0,     0,     0,    59,    60,    58,    61,    62,     0,
+      56,    57,    44,    46,     0,    42,    48,     0,    52,     0,
+       0,    33,     0,     7,     0,    35,    25,     0,    22,     0,
+       0,     0,     0,     0,     0,     0,     0,    49,    50,     0,
+       0,     0,     0,    54,    55,    53,     0,    63,     0,     0,
+      12,    23,    24,     0,    64,    43,    45,    32,    38,    39,
+      41,    40,    36,    37,    47,    51,    26,    34,     0,     0,
+       0,     0,     0,    27,     0,     0,     0,     0,     0,    28,
+       0,    30,     0,     0,    29,    31
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-     -70,   -70,   -70,    73,   -70,    70,   -70,    28,   -69,   -70,
-     -70,   -70,   -70,   -70,    79,   -70,    -2,    23,    24,    31,
-     -59,   -70,    10,   -70,   -70,   -50,   -70
+     -72,   -72,   -72,    89,   -72,    88,   -72,    42,   -71,   -72,
+     -72,   -72,   -72,   -72,   -72,   100,   -72,   -41,    37,    38,
+      34,   -10,   -72,    27,   -72,   -72,   -52,   -72
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_int8 yydefgoto[] =
 {
-       0,     2,     7,    10,    11,    12,    37,    24,    25,    26,
-      27,    28,    29,    30,    31,    32,    61,    49,    50,    62,
-      52,    78,    53,    82,    54,    55,     8
+       0,     2,     7,    10,    11,    12,    39,    25,    26,    27,
+      28,    29,    30,    31,    32,    33,    34,    64,    52,    53,
+      65,    55,    82,    56,    86,    57,    58,     8
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -674,59 +684,65 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int8 yytable[] =
 {
-      92,    18,    19,    68,    83,    20,    79,    80,    35,    36,
-      68,    93,    94,    95,     1,   101,    96,    97,    98,     3,
-       4,     5,    84,    81,    21,     6,    22,    69,    13,    13,
-       9,    23,   100,    17,   104,    41,    42,    64,    65,    43,
-      44,    45,    73,    74,    66,    46,    63,    15,    47,    48,
-      41,    42,    51,    56,    43,    44,    45,    33,    38,    39,
-      46,    40,    57,    47,    48,    70,    71,    72,    58,    59,
-      67,    73,    74,    60,    75,    76,    77,    85,    87,    68,
-      88,    89,   102,   103,    16,    34,    14,    86,    99,     0,
-      90,     0,    91
+      67,    68,    97,    18,    19,    87,    72,    20,    70,     1,
+      83,    84,    72,    74,    75,    76,   114,   106,   115,    77,
+      78,     3,    79,    80,    81,     4,    21,    85,    93,    88,
+      22,     5,    23,    73,   105,    13,   116,    24,   117,   113,
+      37,    38,   108,   109,   119,     6,   121,    77,    78,    44,
+      45,   124,   125,    46,    47,    48,    54,    59,     9,    49,
+      66,    15,    50,    51,    98,    99,   100,   111,   112,   101,
+     102,   103,    13,   118,    17,   120,    44,    45,    35,    40,
+      46,    47,    48,    41,    42,    43,    49,    60,    61,    50,
+      51,    62,    63,    69,    71,    89,    72,    91,    92,    94,
+      16,   107,   110,    36,    90,   122,   123,    14,    95,   104,
+      96
 };
 
 static const yytype_int8 yycheck[] =
 {
-      69,     4,     5,    11,    54,     8,     6,     7,    36,    37,
-      11,    70,    71,    72,    35,    84,    75,    76,    77,     8,
-       0,    20,    30,    23,    27,    38,    29,    28,    32,    32,
-       8,    34,    82,    40,   103,     8,     9,    39,    40,    12,
-      13,    14,    21,    22,    46,    18,    19,    41,    21,    22,
-       8,     9,    21,    22,    12,    13,    14,    39,    18,    18,
-      18,     3,    18,    21,    22,    15,    16,    17,    33,    20,
-      10,    21,    22,    20,    24,    25,    26,     8,    19,    11,
-      19,    19,    19,    31,    11,    15,     7,    59,    78,    -1,
-      67,    -1,    68
+      41,    42,    73,     4,     5,    57,    11,     8,    49,    39,
+       6,     7,    11,    15,    16,    17,    30,    88,    32,    21,
+      22,     8,    24,    25,    26,     0,    27,    23,    69,    34,
+      31,    20,    33,    32,    86,    36,    30,    38,    32,   110,
+      40,    41,    28,    29,   115,    42,   117,    21,    22,     8,
+       9,   122,   123,    12,    13,    14,    22,    23,     8,    18,
+      19,    45,    21,    22,    74,    75,    76,   108,   109,    79,
+      80,    81,    36,   114,    44,   116,     8,     9,    43,    18,
+      12,    13,    14,    18,     3,     8,    18,    18,    37,    21,
+      22,    20,    20,     3,    10,     8,    11,    19,    19,    19,
+      11,    19,    35,    15,    62,    32,    32,     7,    71,    82,
+      72
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
-       0,    35,    43,     8,     0,    20,    38,    44,    68,     8,
-      45,    46,    47,    32,    56,    41,    45,    40,     4,     5,
-       8,    27,    29,    34,    49,    50,    51,    52,    53,    54,
-      55,    56,    57,    39,    47,    36,    37,    48,    18,    18,
-       3,     8,     9,    12,    13,    14,    18,    21,    22,    59,
-      60,    61,    62,    64,    66,    67,    61,    18,    33,    20,
-      20,    58,    61,    19,    58,    58,    58,    10,    11,    28,
-      15,    16,    17,    21,    22,    24,    25,    26,    63,     6,
-       7,    23,    65,    67,    30,     8,    49,    19,    19,    19,
-      59,    60,    50,    62,    62,    62,    62,    62,    62,    64,
-      67,    50,    19,    31,    50
+       0,    39,    47,     8,     0,    20,    42,    48,    73,     8,
+      49,    50,    51,    36,    61,    45,    49,    44,     4,     5,
+       8,    27,    31,    33,    38,    53,    54,    55,    56,    57,
+      58,    59,    60,    61,    62,    43,    51,    40,    41,    52,
+      18,    18,     3,     8,     8,     9,    12,    13,    14,    18,
+      21,    22,    64,    65,    66,    67,    69,    71,    72,    66,
+      18,    37,    20,    20,    63,    66,    19,    63,    63,     3,
+      63,    10,    11,    32,    15,    16,    17,    21,    22,    24,
+      25,    26,    68,     6,     7,    23,    70,    72,    34,     8,
+      53,    19,    19,    63,    19,    64,    65,    54,    67,    67,
+      67,    67,    67,    67,    69,    72,    54,    19,    28,    29,
+      35,    63,    63,    54,    30,    32,    30,    32,    63,    54,
+      63,    54,    32,    32,    54,    54
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
-       0,    42,    43,    44,    44,    45,    45,    46,    47,    47,
-      48,    48,    49,    49,    50,    50,    50,    50,    50,    50,
-      50,    51,    52,    53,    53,    54,    54,    55,    56,    57,
-      58,    59,    59,    59,    59,    59,    59,    59,    60,    60,
-      61,    61,    62,    62,    63,    63,    64,    64,    65,    65,
-      65,    66,    66,    66,    67,    67,    67,    67,    67,    67,
-      68
+       0,    46,    47,    48,    48,    49,    49,    50,    51,    51,
+      52,    52,    53,    53,    54,    54,    54,    54,    54,    54,
+      54,    54,    55,    56,    57,    57,    58,    58,    59,    59,
+      59,    59,    60,    61,    62,    63,    64,    64,    64,    64,
+      64,    64,    64,    65,    65,    66,    66,    67,    67,    68,
+      68,    69,    69,    70,    70,    70,    71,    71,    71,    72,
+      72,    72,    72,    72,    72,    73
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
@@ -734,11 +750,11 @@ static const yytype_int8 yyr2[] =
 {
        0,     2,     6,     2,     1,     2,     1,     4,     3,     1,
        1,     1,     3,     1,     1,     1,     1,     1,     1,     1,
-       1,     3,     4,     4,     3,     4,     6,     4,     3,     4,
-       1,     3,     3,     3,     3,     3,     3,     1,     3,     1,
-       3,     1,     3,     1,     1,     1,     3,     1,     1,     1,
-       1,     1,     1,     1,     1,     1,     1,     1,     2,     3,
-       0
+       1,     1,     3,     4,     4,     3,     4,     6,     8,    10,
+       8,    10,     4,     3,     4,     1,     3,     3,     3,     3,
+       3,     3,     1,     3,     1,     3,     1,     3,     1,     1,
+       1,     3,     1,     1,     1,     1,     1,     1,     1,     1,
+       1,     1,     1,     2,     3,     0
 };
 
 
@@ -1474,277 +1490,301 @@ yyreduce:
   switch (yyn)
     {
   case 2: /* program: "program" IDENTIFIER ';' type_decls cmpd_stmt '.'  */
-#line 71 "parser.y"
+#line 75 "parser.y"
                                                     { *prog = program_new((yyvsp[-4].string), (yyvsp[-2].list), (yyvsp[-1].stmt)); }
-#line 1480 "parser.tab.c"
+#line 1496 "parser.tab.c"
     break;
 
   case 3: /* type_decls: "var" type_decl_list  */
-#line 75 "parser.y"
+#line 79 "parser.y"
                        { (yyval.list) = (yyvsp[0].list); }
-#line 1486 "parser.tab.c"
+#line 1502 "parser.tab.c"
     break;
 
   case 4: /* type_decls: empty  */
-#line 76 "parser.y"
+#line 80 "parser.y"
         { (yyval.list) = NULL; }
-#line 1492 "parser.tab.c"
+#line 1508 "parser.tab.c"
     break;
 
   case 5: /* type_decl_list: type_decl type_decl_list  */
-#line 80 "parser.y"
+#line 84 "parser.y"
                            { (yyval.list) = cons((yyvsp[-1].type_decl), (yyvsp[0].list)); }
-#line 1498 "parser.tab.c"
+#line 1514 "parser.tab.c"
     break;
 
   case 6: /* type_decl_list: type_decl  */
-#line 81 "parser.y"
+#line 85 "parser.y"
                            { (yyval.list) = cons((yyvsp[0].type_decl), NULL); }
-#line 1504 "parser.tab.c"
+#line 1520 "parser.tab.c"
     break;
 
   case 7: /* type_decl: id_list ':' type ';'  */
-#line 85 "parser.y"
+#line 89 "parser.y"
                        { (yyval.type_decl) = type_decl_new((yyvsp[-3].list), (yyvsp[-1].type)); }
-#line 1510 "parser.tab.c"
+#line 1526 "parser.tab.c"
     break;
 
   case 8: /* id_list: IDENTIFIER ',' id_list  */
-#line 89 "parser.y"
+#line 93 "parser.y"
                          { (yyval.list) = cons((yyvsp[-2].string), (yyvsp[0].list)); }
-#line 1516 "parser.tab.c"
+#line 1532 "parser.tab.c"
     break;
 
   case 9: /* id_list: IDENTIFIER  */
-#line 90 "parser.y"
+#line 94 "parser.y"
                          { (yyval.list) = cons((yyvsp[0].string), NULL); }
-#line 1522 "parser.tab.c"
+#line 1538 "parser.tab.c"
     break;
 
   case 10: /* type: "integer"  */
-#line 94 "parser.y"
+#line 98 "parser.y"
           { (yyval.type) = type_new(T_INTEGER); }
-#line 1528 "parser.tab.c"
+#line 1544 "parser.tab.c"
     break;
 
   case 11: /* type: "boolean"  */
-#line 95 "parser.y"
+#line 99 "parser.y"
           { (yyval.type) = type_new(T_BOOLEAN); }
-#line 1534 "parser.tab.c"
+#line 1550 "parser.tab.c"
     break;
 
   case 12: /* stmt_list: stmt ';' stmt_list  */
-#line 99 "parser.y"
+#line 103 "parser.y"
                      { (yyval.list) = cons((yyvsp[-2].stmt), (yyvsp[0].list)); }
-#line 1540 "parser.tab.c"
+#line 1556 "parser.tab.c"
     break;
 
   case 13: /* stmt_list: stmt  */
-#line 100 "parser.y"
+#line 104 "parser.y"
        { (yyval.list) = cons((yyvsp[0].stmt), NULL); }
-#line 1546 "parser.tab.c"
+#line 1562 "parser.tab.c"
     break;
 
-  case 21: /* assign_stmt: IDENTIFIER ":=" expr  */
-#line 114 "parser.y"
+  case 22: /* assign_stmt: IDENTIFIER ":=" expr  */
+#line 119 "parser.y"
                        { (yyval.stmt) = assign_stmt_new((yyvsp[-2].string), (yyvsp[0].expr)); }
-#line 1552 "parser.tab.c"
+#line 1568 "parser.tab.c"
     break;
 
-  case 22: /* write_stmt: "write" '(' expr ')'  */
-#line 118 "parser.y"
-                       { (yyval.stmt) = write_stmt_new((yyvsp[-1].expr)); }
-#line 1558 "parser.tab.c"
-    break;
-
-  case 23: /* writeln_stmt: "writeln" '(' expr ')'  */
-#line 122 "parser.y"
-                         { (yyval.stmt) = writeln_stmt_new((yyvsp[-1].expr)); }
-#line 1564 "parser.tab.c"
-    break;
-
-  case 24: /* writeln_stmt: "writeln" '(' ')'  */
+  case 23: /* write_stmt: "write" '(' expr ')'  */
 #line 123 "parser.y"
-                    { (yyval.stmt) = writeln_stmt_new(NULL); }
-#line 1570 "parser.tab.c"
+                       { (yyval.stmt) = write_stmt_new((yyvsp[-1].expr)); }
+#line 1574 "parser.tab.c"
     break;
 
-  case 25: /* if_stmt: "if" or_expr "then" stmt  */
+  case 24: /* writeln_stmt: "writeln" '(' expr ')'  */
 #line 127 "parser.y"
-                           { (yyval.stmt) = if_stmt_new((yyvsp[-2].expr), (yyvsp[0].stmt), NULL); }
-#line 1576 "parser.tab.c"
+                         { (yyval.stmt) = writeln_stmt_new((yyvsp[-1].expr)); }
+#line 1580 "parser.tab.c"
     break;
 
-  case 26: /* if_stmt: "if" or_expr "then" stmt "else" stmt  */
+  case 25: /* writeln_stmt: "writeln" '(' ')'  */
 #line 128 "parser.y"
-                                       { (yyval.stmt) = if_stmt_new((yyvsp[-4].expr), (yyvsp[-2].stmt), (yyvsp[0].stmt)); }
-#line 1582 "parser.tab.c"
+                    { (yyval.stmt) = writeln_stmt_new(NULL); }
+#line 1586 "parser.tab.c"
     break;
 
-  case 27: /* while_stmt: "while" or_expr "do" stmt  */
+  case 26: /* if_stmt: "if" or_expr "then" stmt  */
 #line 132 "parser.y"
-                            { (yyval.stmt) = while_stmt_new((yyvsp[-2].expr), (yyvsp[0].stmt)); }
-#line 1588 "parser.tab.c"
+                           { (yyval.stmt) = if_stmt_new((yyvsp[-2].expr), (yyvsp[0].stmt), NULL); }
+#line 1592 "parser.tab.c"
     break;
 
-  case 28: /* cmpd_stmt: "begin" stmt_list "end"  */
-#line 136 "parser.y"
-                          { (yyval.stmt) = cmpd_stmt_new((yyvsp[-1].list)); }
-#line 1594 "parser.tab.c"
+  case 27: /* if_stmt: "if" or_expr "then" stmt "else" stmt  */
+#line 133 "parser.y"
+                                       { (yyval.stmt) = if_stmt_new((yyvsp[-4].expr), (yyvsp[-2].stmt), (yyvsp[0].stmt)); }
+#line 1598 "parser.tab.c"
     break;
 
-  case 29: /* read_stmt: "read" '(' IDENTIFIER ')'  */
+  case 28: /* for_stmt: "for" IDENTIFIER ":=" expr "to" expr "do" stmt  */
+#line 137 "parser.y"
+                                                 { (yyval.stmt) = for_stmt_new(var_expr_new((yyvsp[-6].string)), (yyvsp[-4].expr), (yyvsp[-2].expr), int_const_expr_new(1), (yyvsp[0].stmt), true); }
+#line 1604 "parser.tab.c"
+    break;
+
+  case 29: /* for_stmt: "for" IDENTIFIER ":=" expr "to" expr "by" expr "do" stmt  */
+#line 138 "parser.y"
+                                                           { (yyval.stmt) = for_stmt_new(var_expr_new((yyvsp[-8].string)), (yyvsp[-6].expr), (yyvsp[-4].expr), (yyvsp[-2].expr), (yyvsp[0].stmt), true); }
+#line 1610 "parser.tab.c"
+    break;
+
+  case 30: /* for_stmt: "for" IDENTIFIER ":=" expr "downto" expr "do" stmt  */
+#line 139 "parser.y"
+                                                     { (yyval.stmt) = for_stmt_new(var_expr_new((yyvsp[-6].string)), (yyvsp[-2].expr), (yyvsp[-4].expr), int_const_expr_new(1), (yyvsp[0].stmt), false); }
+#line 1616 "parser.tab.c"
+    break;
+
+  case 31: /* for_stmt: "for" IDENTIFIER ":=" expr "downto" expr "by" expr "do" stmt  */
 #line 140 "parser.y"
-                            { (yyval.stmt) = read_stmt_new(var_expr_new((yyvsp[-1].string))); }
-#line 1600 "parser.tab.c"
+                                                               { (yyval.stmt) = for_stmt_new(var_expr_new((yyvsp[-8].string)), (yyvsp[-4].expr), (yyvsp[-6].expr), (yyvsp[-2].expr), (yyvsp[0].stmt), false); }
+#line 1622 "parser.tab.c"
     break;
 
-  case 31: /* rel_expr: simple_expr '<' simple_expr  */
+  case 32: /* while_stmt: "while" or_expr "do" stmt  */
+#line 144 "parser.y"
+                            { (yyval.stmt) = while_stmt_new((yyvsp[-2].expr), (yyvsp[0].stmt)); }
+#line 1628 "parser.tab.c"
+    break;
+
+  case 33: /* cmpd_stmt: "begin" stmt_list "end"  */
 #line 148 "parser.y"
-                              { (yyval.expr) = binary_expr_new(B_LT, (yyvsp[-2].expr), (yyvsp[0].expr)); }
-#line 1606 "parser.tab.c"
+                          { (yyval.stmt) = cmpd_stmt_new((yyvsp[-1].list)); }
+#line 1634 "parser.tab.c"
     break;
 
-  case 32: /* rel_expr: simple_expr '>' simple_expr  */
-#line 149 "parser.y"
-                              { (yyval.expr) = binary_expr_new(B_GT, (yyvsp[-2].expr), (yyvsp[0].expr)); }
-#line 1612 "parser.tab.c"
-    break;
-
-  case 33: /* rel_expr: simple_expr "<=" simple_expr  */
-#line 150 "parser.y"
-                               { (yyval.expr) = binary_expr_new(B_LE, (yyvsp[-2].expr), (yyvsp[0].expr)); }
-#line 1618 "parser.tab.c"
-    break;
-
-  case 34: /* rel_expr: simple_expr ">=" simple_expr  */
-#line 151 "parser.y"
-                               { (yyval.expr) = binary_expr_new(B_GE, (yyvsp[-2].expr), (yyvsp[0].expr)); }
-#line 1624 "parser.tab.c"
-    break;
-
-  case 35: /* rel_expr: simple_expr '=' simple_expr  */
+  case 34: /* read_stmt: "read" '(' IDENTIFIER ')'  */
 #line 152 "parser.y"
-                              { (yyval.expr) = binary_expr_new(B_EQ, (yyvsp[-2].expr), (yyvsp[0].expr)); }
-#line 1630 "parser.tab.c"
+                            { (yyval.stmt) = read_stmt_new(var_expr_new((yyvsp[-1].string))); }
+#line 1640 "parser.tab.c"
     break;
 
-  case 36: /* rel_expr: simple_expr "<>" simple_expr  */
-#line 153 "parser.y"
-                               { (yyval.expr) = binary_expr_new(B_NE, (yyvsp[-2].expr), (yyvsp[0].expr)); }
-#line 1636 "parser.tab.c"
+  case 36: /* rel_expr: simple_expr '<' simple_expr  */
+#line 160 "parser.y"
+                              { (yyval.expr) = binary_expr_new(B_LT, (yyvsp[-2].expr), (yyvsp[0].expr)); }
+#line 1646 "parser.tab.c"
     break;
 
-  case 38: /* and_expr: and_expr "and" rel_expr  */
-#line 158 "parser.y"
-                          { (yyval.expr) = binary_expr_new(B_AND, (yyvsp[-2].expr), (yyvsp[0].expr)); }
-#line 1642 "parser.tab.c"
+  case 37: /* rel_expr: simple_expr '>' simple_expr  */
+#line 161 "parser.y"
+                              { (yyval.expr) = binary_expr_new(B_GT, (yyvsp[-2].expr), (yyvsp[0].expr)); }
+#line 1652 "parser.tab.c"
     break;
 
-  case 40: /* or_expr: or_expr "or" and_expr  */
+  case 38: /* rel_expr: simple_expr "<=" simple_expr  */
+#line 162 "parser.y"
+                               { (yyval.expr) = binary_expr_new(B_LE, (yyvsp[-2].expr), (yyvsp[0].expr)); }
+#line 1658 "parser.tab.c"
+    break;
+
+  case 39: /* rel_expr: simple_expr ">=" simple_expr  */
 #line 163 "parser.y"
+                               { (yyval.expr) = binary_expr_new(B_GE, (yyvsp[-2].expr), (yyvsp[0].expr)); }
+#line 1664 "parser.tab.c"
+    break;
+
+  case 40: /* rel_expr: simple_expr '=' simple_expr  */
+#line 164 "parser.y"
+                              { (yyval.expr) = binary_expr_new(B_EQ, (yyvsp[-2].expr), (yyvsp[0].expr)); }
+#line 1670 "parser.tab.c"
+    break;
+
+  case 41: /* rel_expr: simple_expr "<>" simple_expr  */
+#line 165 "parser.y"
+                               { (yyval.expr) = binary_expr_new(B_NE, (yyvsp[-2].expr), (yyvsp[0].expr)); }
+#line 1676 "parser.tab.c"
+    break;
+
+  case 43: /* and_expr: and_expr "and" rel_expr  */
+#line 170 "parser.y"
+                          { (yyval.expr) = binary_expr_new(B_AND, (yyvsp[-2].expr), (yyvsp[0].expr)); }
+#line 1682 "parser.tab.c"
+    break;
+
+  case 45: /* or_expr: or_expr "or" and_expr  */
+#line 175 "parser.y"
                         { (yyval.expr) = binary_expr_new(B_OR, (yyvsp[-2].expr), (yyvsp[0].expr)); }
-#line 1648 "parser.tab.c"
+#line 1688 "parser.tab.c"
     break;
 
-  case 42: /* simple_expr: simple_expr add_op term  */
-#line 168 "parser.y"
+  case 47: /* simple_expr: simple_expr add_op term  */
+#line 180 "parser.y"
                           { (yyval.expr) = binary_expr_new((yyvsp[-1].bop), (yyvsp[-2].expr), (yyvsp[0].expr)); }
-#line 1654 "parser.tab.c"
+#line 1694 "parser.tab.c"
     break;
 
-  case 44: /* add_op: '+'  */
-#line 173 "parser.y"
-           { (yyval.bop) = B_ADD; }
-#line 1660 "parser.tab.c"
-    break;
-
-  case 45: /* add_op: '-'  */
-#line 174 "parser.y"
-           { (yyval.bop) = B_SUB; }
-#line 1666 "parser.tab.c"
-    break;
-
-  case 46: /* term: term mult_op factor  */
-#line 178 "parser.y"
-                      { (yyval.expr) = binary_expr_new((yyvsp[-1].bop), (yyvsp[-2].expr), (yyvsp[0].expr)); }
-#line 1672 "parser.tab.c"
-    break;
-
-  case 48: /* mult_op: '*'  */
-#line 183 "parser.y"
-           { (yyval.bop) = B_MUL; }
-#line 1678 "parser.tab.c"
-    break;
-
-  case 49: /* mult_op: "div"  */
-#line 184 "parser.y"
-           { (yyval.bop) = B_DIV; }
-#line 1684 "parser.tab.c"
-    break;
-
-  case 50: /* mult_op: "mod"  */
+  case 49: /* add_op: '+'  */
 #line 185 "parser.y"
-           { (yyval.bop) = B_MOD; }
-#line 1690 "parser.tab.c"
+           { (yyval.bop) = B_ADD; }
+#line 1700 "parser.tab.c"
     break;
 
-  case 51: /* un_op: '+'  */
-#line 189 "parser.y"
-           { (yyval.uop) = U_PLUS; }
-#line 1696 "parser.tab.c"
+  case 50: /* add_op: '-'  */
+#line 186 "parser.y"
+           { (yyval.bop) = B_SUB; }
+#line 1706 "parser.tab.c"
     break;
 
-  case 52: /* un_op: '-'  */
+  case 51: /* term: term mult_op factor  */
 #line 190 "parser.y"
-           { (yyval.uop) = U_MINUS; }
-#line 1702 "parser.tab.c"
+                      { (yyval.expr) = binary_expr_new((yyvsp[-1].bop), (yyvsp[-2].expr), (yyvsp[0].expr)); }
+#line 1712 "parser.tab.c"
     break;
 
-  case 53: /* un_op: "not"  */
-#line 191 "parser.y"
-           { (yyval.uop) = U_NOT; }
-#line 1708 "parser.tab.c"
-    break;
-
-  case 54: /* factor: IDENTIFIER  */
+  case 53: /* mult_op: '*'  */
 #line 195 "parser.y"
-               { (yyval.expr) = var_expr_new((yyvsp[0].string)); }
-#line 1714 "parser.tab.c"
+           { (yyval.bop) = B_MUL; }
+#line 1718 "parser.tab.c"
     break;
 
-  case 55: /* factor: INT_CONST  */
+  case 54: /* mult_op: "div"  */
 #line 196 "parser.y"
-                { (yyval.expr) = int_const_expr_new((yyvsp[0].constant)); }
-#line 1720 "parser.tab.c"
+           { (yyval.bop) = B_DIV; }
+#line 1724 "parser.tab.c"
     break;
 
-  case 56: /* factor: "true"  */
+  case 55: /* mult_op: "mod"  */
 #line 197 "parser.y"
-               { (yyval.expr) = bool_const_expr_new(BL_TRUE); }
-#line 1726 "parser.tab.c"
+           { (yyval.bop) = B_MOD; }
+#line 1730 "parser.tab.c"
     break;
 
-  case 57: /* factor: "false"  */
-#line 198 "parser.y"
-               { (yyval.expr) = bool_const_expr_new(BL_FALSE); }
-#line 1732 "parser.tab.c"
+  case 56: /* un_op: '+'  */
+#line 201 "parser.y"
+           { (yyval.uop) = U_PLUS; }
+#line 1736 "parser.tab.c"
     break;
 
-  case 58: /* factor: un_op factor  */
-#line 199 "parser.y"
-               { (yyval.expr) = unary_expr_new((yyvsp[-1].uop), (yyvsp[0].expr)); }
-#line 1738 "parser.tab.c"
+  case 57: /* un_op: '-'  */
+#line 202 "parser.y"
+           { (yyval.uop) = U_MINUS; }
+#line 1742 "parser.tab.c"
     break;
 
-  case 59: /* factor: '(' expr ')'  */
-#line 200 "parser.y"
-               { (yyval.expr) = (yyvsp[-1].expr); }
-#line 1744 "parser.tab.c"
-    break;
-
-
+  case 58: /* un_op: "not"  */
+#line 203 "parser.y"
+           { (yyval.uop) = U_NOT; }
 #line 1748 "parser.tab.c"
+    break;
+
+  case 59: /* factor: IDENTIFIER  */
+#line 207 "parser.y"
+               { (yyval.expr) = var_expr_new((yyvsp[0].string)); }
+#line 1754 "parser.tab.c"
+    break;
+
+  case 60: /* factor: INT_CONST  */
+#line 208 "parser.y"
+                { (yyval.expr) = int_const_expr_new((yyvsp[0].constant)); }
+#line 1760 "parser.tab.c"
+    break;
+
+  case 61: /* factor: "true"  */
+#line 209 "parser.y"
+               { (yyval.expr) = bool_const_expr_new(BL_TRUE); }
+#line 1766 "parser.tab.c"
+    break;
+
+  case 62: /* factor: "false"  */
+#line 210 "parser.y"
+               { (yyval.expr) = bool_const_expr_new(BL_FALSE); }
+#line 1772 "parser.tab.c"
+    break;
+
+  case 63: /* factor: un_op factor  */
+#line 211 "parser.y"
+               { (yyval.expr) = unary_expr_new((yyvsp[-1].uop), (yyvsp[0].expr)); }
+#line 1778 "parser.tab.c"
+    break;
+
+  case 64: /* factor: '(' expr ')'  */
+#line 212 "parser.y"
+               { (yyval.expr) = (yyvsp[-1].expr); }
+#line 1784 "parser.tab.c"
+    break;
+
+
+#line 1788 "parser.tab.c"
 
       default: break;
     }
@@ -1968,7 +2008,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 206 "parser.y"
+#line 218 "parser.y"
 
 
 void yyerror(program **prog, char const *s) {
