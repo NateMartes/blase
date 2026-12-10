@@ -230,6 +230,10 @@ void print_stmt(stmt *s) {
     print_list(s->cmpdbody, (void (*)(void *)) print_stmt);
     printf("]");
     break;
+  case S_READ:
+    printf("READ,");
+    print_expr(s->var);
+    printf("]");
   default:
     assert(false && "invalid statement tag");
   }
