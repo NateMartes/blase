@@ -167,6 +167,12 @@ stmt *cmpd_stmt_new(list *cmpdbody) {
   return s;
 }
 
+stmt *read_stmt_new(expr *var) {
+	stmt *s = stmt_new(S_READ);
+	s->var = var;
+	return s;
+}
+
 program *program_new(string name, list *type_decls, stmt *body) {
   program *p = GC_MALLOC(sizeof(program));
   p->name = name;

@@ -78,7 +78,7 @@ expr *unary_expr_new(uop uop, expr *rand);
 expr *binary_expr_new(bop bop, expr *lrand, expr *rrand);
 void print_expr(expr *e);
 
-#define S_TAGS X(ASSIGN) X(WRITE) X(WRITELN) X(IF) X(WHILE) X(CMPD)
+#define S_TAGS X(ASSIGN) X(WRITE) X(WRITELN) X(IF) X(WHILE) X(CMPD) X(READ)
 
 typedef enum {
 #define X(Y) S_##Y,
@@ -125,6 +125,10 @@ typedef struct stmt {
     struct {
       list *cmpdbody;
     };
+    // read
+    struct {
+      expr *var;
+    };
   };
 } stmt;
 
@@ -151,5 +155,6 @@ stmt *writeln_stmt_new(expr *arg);
 stmt *if_stmt_new(expr *iftest, stmt *ifbody, stmt *elsebody);
 stmt *while_stmt_new(expr *whiletest, stmt *whilebody);
 stmt *cmpd_stmt_new(list *cmpdbody);
+stmt *read_stmt_new(expr *var);
 
 #endif

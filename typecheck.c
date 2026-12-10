@@ -173,6 +173,14 @@ static void typecheck_cmpd_stmt(symtab *st, stmt *s) {
   typecheck_stmt_list(st, s->cmpdbody);
 }
 
+static void typecheck_read_stmt(symtab *st, stmt *s) {
+  type *t = typecheck_expr(st, s->var);
+  if (t->tag != T_INTEGER) {
+    fprintf(stderr, "type mismatch at line %d\n", s->lineno);
+    error = true;
+  }
+}
+
 static void typecheck_stmt(symtab *st, stmt *s) {
   switch (s->tag) {
   case S_ASSIGN: typecheck_assign_stmt(st, s); break;
@@ -181,6 +189,7 @@ static void typecheck_stmt(symtab *st, stmt *s) {
   case S_IF: typecheck_if_stmt(st, s); break;
   case S_WHILE: typecheck_while_stmt(st, s); break;
   case S_CMPD: typecheck_cmpd_stmt(st, s); break;
+  case S_READ: typecheck_read_stmt(st, s); break;
   default: assert(false && "invalid statement tag");
   }
 }
