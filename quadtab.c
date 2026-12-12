@@ -379,31 +379,44 @@ static void gen_for_stmt(quadtab *qt, symtab *st, stmt *s) {
   gen_expr(qt, st, s->incr, incr_sym->addr);
 
   // Initialize the control variable
-  symbol *control_sym = symtab_lookup(st, s->control_var->name);
-  symbol *init = gen_temp(st);
-  if (s->going_up) {
-    gen_expr(qt, st, s->low, init->addr);
-  } else {
-    gen_expr(qt, st, s->high, init->addr);
+  expr *target = s->control_var;
+  addr *target_addr = symtab_lookup(st, target->name)->addr;
+  addr *control = target_addr;
+  addr *index = NULL;
+  if (target->tag == E_ARRAY) {
+    index = gen_temp(st)->addr;
+    gen_expr(qt, st, target->index, index);
+    control = gen_temp(st)->addr;
   }
-  add_quad(qt, OP_MOV, control_sym->addr, init->addr, NULL);
+  addr *init = gen_temp(st)->addr;
+  if (s->going_up) {
+    gen_expr(qt, st, s->low, init);
+  } else {
+    gen_expr(qt, st, s->high, init);
+  }
+  if (index != NULL) {
+    add_quad(qt, OP_SMOV, target_addr, init, index);
+  } else {
+    add_quad(qt, OP_MOV, control, init, NULL);
+  }
 
   add_quad(qt, OP_LABEL, loop->addr, NULL, NULL);
 
   // Test the condition
-  if (s->going_up) {
-    add_quad(qt, OP_JGE, done->addr, control_sym->addr, bound->addr);
-  } else {
-    add_quad(qt, OP_JLE, done->addr, control_sym->addr, bound->addr);
+  if (index != NULL) {
+    add_quad(qt, OP_LMOV, control, target_addr, index);
   }
+  add_quad(qt, s->going_up ? OP_JGE : OP_JLE, done->addr, control, bound->addr);
 
   gen_stmt(qt, st, s->body);
 
   // Increment control variable
-  if (s->going_up) {
-    add_quad(qt, OP_ADD, control_sym->addr, control_sym->addr, incr_sym->addr);
-  } else {
-    add_quad(qt, OP_SUB, control_sym->addr, control_sym->addr, incr_sym->addr);
+  if (index != NULL) {
+    add_quad(qt, OP_LMOV, control, target_addr, index);
+  }
+  add_quad(qt, s->going_up ? OP_ADD : OP_SUB, control, control, incr_sym->addr);
+  if (index != NULL) {
+    add_quad(qt, OP_SMOV, target_addr, control, index);
   }
 
   add_quad(qt, OP_JMP, loop->addr, NULL, NULL);

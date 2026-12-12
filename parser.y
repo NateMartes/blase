@@ -63,7 +63,7 @@
 %token VAR "var"
 
 %type <none> program
-%type <expr> expr simple_expr term factor rel_expr or_expr and_expr
+%type <expr> expr simple_expr term factor rel_expr or_expr and_expr for_control
 %type <stmt> stmt assign_stmt write_stmt writeln_stmt if_stmt for_stmt while_stmt cmpd_stmt read_stmt assign_expr_stmt
 %type <type_decl> type_decl
 %type <type> type
@@ -141,10 +141,15 @@ if_stmt :
 ;
 
 for_stmt :
-  "for" IDENTIFIER ":=" expr "to" expr "do" stmt { $$ = for_stmt_new(var_expr_new($2), $4, $6, int_const_expr_new(1), $8, true); }
-| "for" IDENTIFIER ":=" expr "to" expr "by" expr "do" stmt { $$ = for_stmt_new(var_expr_new($2), $4, $6, $8, $10, true); }
-| "for" IDENTIFIER ":=" expr "downto" expr "do" stmt { $$ = for_stmt_new(var_expr_new($2), $6, $4, int_const_expr_new(1), $8, false); }
-| "for" IDENTIFIER ":=" expr "downto" expr "by" expr "do" stmt { $$ = for_stmt_new(var_expr_new($2), $6, $4, $8, $10, false); }
+  "for" for_control ":=" expr "to" expr "do" stmt { $$ = for_stmt_new($2, $4, $6, int_const_expr_new(1), $8, true); }
+| "for" for_control ":=" expr "to" expr "by" expr "do" stmt { $$ = for_stmt_new($2, $4, $6, $8, $10, true); }
+| "for" for_control ":=" expr "downto" expr "do" stmt { $$ = for_stmt_new($2, $6, $4, int_const_expr_new(1), $8, false); }
+| "for" for_control ":=" expr "downto" expr "by" expr "do" stmt { $$ = for_stmt_new($2, $6, $4, $8, $10, false); }
+;
+
+for_control :
+  IDENTIFIER              { $$ = var_expr_new($1); }
+| IDENTIFIER '[' expr ']' { $$ = var_array_expr_new($1, $3); }
 ;
 
 while_stmt :
