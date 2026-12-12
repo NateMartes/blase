@@ -1,0 +1,10 @@
+program arrays;
+var
+  foo[10] of integer;
+  bar[10] of integer;
+begin
+  foo[5] := 42;
+  bar := foo;
+  writeln(foo[5]);
+  writeln(bar[5])
+end.

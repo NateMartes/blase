@@ -69,6 +69,7 @@ extern int yydebug;
     LE = 270,                      /* "<="  */
     GE = 271,                      /* ">="  */
     NE = 272,                      /* "<>"  */
+<<<<<<< HEAD
     FOR = 273,                     /* "for"  */
     TO = 274,                      /* "to"  */
     DOWNTO = 275,                  /* "downto"  */
@@ -85,6 +86,21 @@ extern int yydebug;
     INTEGER = 286,                 /* "integer"  */
     BOOLEAN = 287,                 /* "boolean"  */
     VAR = 288                      /* "var"  */
+=======
+    WHILE = 273,                   /* "while"  */
+    DO = 274,                      /* "do"  */
+    IF = 275,                      /* "if"  */
+    THEN = 276,                    /* "then"  */
+    ELSE = 277,                    /* "else"  */
+    BEEGIN = 278,                  /* "begin"  */
+    END = 279,                     /* "end"  */
+    READ = 280,                    /* "read"  */
+    OF = 281,                      /* "of"  */
+    PROGRAM = 282,                 /* "program"  */
+    INTEGER = 283,                 /* "integer"  */
+    BOOLEAN = 284,                 /* "boolean"  */
+    VAR = 285                      /* "var"  */
+>>>>>>> bb35e64 (feat: arrays v1)
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -106,7 +122,11 @@ union YYSTYPE
   long constant;
   void *none;
 
+<<<<<<< HEAD
 #line 110 "parser.tab.h"
+=======
+#line 107 "parser.tab.h"
+>>>>>>> bb35e64 (feat: arrays v1)
 
 };
 typedef union YYSTYPE YYSTYPE;

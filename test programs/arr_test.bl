@@ -1,0 +1,9 @@
+program arrays;
+var
+  foo[1] of integer;
+  bar: boolean;
+  baz[54] of boolean;
+begin
+ foo[0] := 1;
+ writeln(foo[0])
+end.

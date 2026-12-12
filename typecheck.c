@@ -12,19 +12,31 @@ static bool error = false;
 static void declare_symbols(symtab *st, list *decls) {
   while (decls != NULL) {
     type_decl *decl = car(decls);
-    list *vars = decl->vars;
-    type *type = decl->type;
-    while (vars != NULL) {
-      string var = car(vars);
-      symbol *sym = symtab_lookup(st, var);
-      if (sym == NULL) {
-        symtab_store(st, var, symbol_new(var, type, mem_addr_new(var)));
-      } else {
-        fprintf(stderr, "duplicate type declaration %s at line %d\n", var,
-                decl->lineno);
-        error = true;
+    if (decl->tag == D_VARS) {
+      list *vars = decl->vars;
+      type *type = decl->type;
+      while (vars != NULL) {
+        string var = car(vars);
+        symbol *sym = symtab_lookup(st, var);
+        if (sym == NULL) {
+          symtab_store(st, var, symbol_new(var, type, mem_addr_new(var)));
+        }
+        else {
+          fprintf(stderr, "duplicate type declaration %s at line %d\n", var, decl->lineno);
+          error = true;
+        }
+        vars = cdr(vars);
       }
-      vars = cdr(vars);
+    } else {
+      string name = decl->name;
+      type *type = decl->type;
+      symbol *sym = symtab_lookup(st, name);
+      if (sym == NULL) {
+	symtab_store(st, name, symbol_new(name, type, mem_addr_new(name)));
+      } else {
+	 fprintf(stderr, "duplicate type declaration %s at line %d\n", name, decl->lineno);
+	 error = true;
+      }
     }
     decls = cdr(decls);
   }
@@ -106,6 +118,23 @@ static type *typecheck_unary_expr(symtab *st, expr *e) {
   }
 }
 
+static type *typecheck_array_expr(symtab *st, expr *e) {
+  type *index_type = typecheck_expr(st, e->index);
+  if (index_type->tag != T_INTEGER) {
+    fprintf(stderr, "type mismatch at line %d\n", e->lineno);
+    error = true;
+  }
+
+  // We really don't need this...
+  if (e->type->tag != T_ARRAY) {
+    fprintf(stderr, "expected %s type for expression at line %d\n", tnames[T_ARRAY], e->lineno);
+    error = true;
+  }
+
+  symbol* sym = symtab_lookup(st, e->name); 
+  return type_new(sym->type->subtype->tag);
+}
+
 static type *typecheck_expr(symtab *st, expr *e) {
   switch (e->tag) {
   case E_INT_CONST:
@@ -118,6 +147,8 @@ static type *typecheck_expr(symtab *st, expr *e) {
     return typecheck_binary_expr(st, e);
   case E_UNARY:
     return typecheck_unary_expr(st, e);
+  case E_ARRAY:
+    return typecheck_array_expr(st, e);
   default:
     assert(false && "invalid expression tag");
   }
@@ -130,6 +161,15 @@ static void typecheck_assign_stmt(symtab *st, stmt *s) {
   symbol *sym = symtab_lookup(st, s->lval);
   if (t->tag != sym->type->tag) {
     fprintf(stderr, "type mismatch at line %d\n", s->lineno);
+    error = true;
+  }
+}
+
+static void typecheck_assign_expr_stmt(symtab *st, stmt *s) {
+  type *lval_type = typecheck_expr(st, s->lval_expr);
+  type *rval_type = typecheck_expr(st, s->rval_expr);
+  if (lval_type->tag != rval_type->tag) {
+    fprintf(stderr, "expected type %s for rval, but got %s at line %d\n", tnames[lval_type->tag], tnames[rval_type->tag], s->lineno);
     error = true;
   }
 }
@@ -227,6 +267,9 @@ static void typecheck_stmt(symtab *st, stmt *s) {
   case S_ASSIGN:
     typecheck_assign_stmt(st, s);
     break;
+  case S_ASSIGN_EXPR:
+    typecheck_assign_expr_stmt(st, s);
+    break;
   case S_WRITE:
     typecheck_write_stmt(st, s);
     break;
@@ -254,6 +297,7 @@ static void typecheck_stmt(symtab *st, stmt *s) {
 }
 
 bool typecheck_prog(symtab *st, program *prog) {
+
   declare_symbols(st, prog->type_decls);
   typecheck_stmt(st, prog->body);
   return !error;

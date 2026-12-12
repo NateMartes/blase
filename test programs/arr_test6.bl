@@ -1,0 +1,11 @@
+program arrays;
+var
+  foo[3] of integer;
+begin
+  read(foo[0]);
+  writeln(foo[0]);
+  read(foo[1]);
+  writeln(foo[1]);
+  read(foo[2]);
+  writeln(foo[2])
+end.

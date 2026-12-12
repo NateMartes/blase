@@ -57,6 +57,17 @@ expr *var_expr_new(string name) {
   return e;
 }
 
+expr *var_array_expr_new(string name, expr *index) {
+  expr *e = expr_new(E_ARRAY);
+  e->name = name;
+  e->index = index;
+
+  // Hopefully the developer remembers to lookup the array subtype
+  // in the symbol table...
+  e->type = type_new(T_ARRAY);
+  return e;
+}
+
 expr *unary_expr_new(uop uop, expr *rand) {
   expr *e = expr_new(E_UNARY);
   e->uop = uop;
@@ -88,6 +99,7 @@ void print_list(list *lst, void (*pr)(void *)) {
 
 void print_expr(expr *e) {
   printf("[%s:", enames[e->tag]);
+  fflush(stdout);
   switch (e->tag) {
   case E_INT_CONST:
     printf("%ld", e->intvalue);
@@ -108,8 +120,12 @@ void print_expr(expr *e) {
     printf(",");
     print_expr(e->rrand);
     break;
-  default:
-    assert(false && "invalid expression tag");
+  case E_ARRAY:
+   printf("%s<", e->name);
+   print_expr(e->index);
+   printf(">");
+   break;
+  default: assert(false && "invalid expression tag");
   }
   printf("]");
 }
@@ -131,6 +147,13 @@ stmt *assign_stmt_new(string lval, expr *rval) {
   stmt *s = stmt_new(S_ASSIGN);
   s->lval = lval;
   s->rval = rval;
+  return s;
+}
+
+stmt *assign_expr_stmt_new(expr *lval, expr *rval) {
+  stmt *s = stmt_new(S_ASSIGN_EXPR);
+  s->lval_expr = lval;
+  s->rval_expr = rval;
   return s;
 }
 
@@ -180,9 +203,9 @@ stmt *cmpd_stmt_new(list *cmpdbody) {
 }
 
 stmt *read_stmt_new(expr *var) {
-	stmt *s = stmt_new(S_READ);
-	s->var = var;
-	return s;
+  stmt *s = stmt_new(S_READ);
+  s->var = var;
+  return s;
 }
 
 program *program_new(string name, list *type_decls, stmt *body) {
@@ -195,7 +218,17 @@ program *program_new(string name, list *type_decls, stmt *body) {
 
 type_decl *type_decl_new(list *vars, type *type) {
   type_decl *t = GC_MALLOC(sizeof(type_decl));
+  t->tag = D_VARS;
   t->vars = vars;
+  t->type = type;
+  t->lineno = yylineno;
+  return t;
+}
+
+type_decl *type_decl_arr_new(string name, type *type) {
+  type_decl *t = GC_MALLOC(sizeof(type_decl));
+  t->tag = D_ARRAY;
+  t->name = name;
   t->type = type;
   t->lineno = yylineno;
   return t;
@@ -265,12 +298,25 @@ void print_stmt(stmt *s) {
     printf("READ,");
     print_expr(s->var);
     printf("]");
+  case S_ASSIGN_EXPR:
+    printf("ASSIGN_EXPR,");
+    print_expr(s->lval_expr);
+    printf(",");
+    print_expr(s->rval_expr);
+    printf("]");
+    break;
   default:
     assert(false && "invalid statement tag");
   }
 }
 
-void print_type(type *t) { printf("%s", tnames[t->tag]); }
+void print_type(type *t) {
+  printf("%s,", tnames[t->tag]);
+  if (t->tag == T_ARRAY) {
+	  printf("%d,", t->size);
+	  print_type(t->subtype);
+  }
+}
 
 void print_string(string s) { printf("%s", s); }
 

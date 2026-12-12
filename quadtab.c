@@ -59,6 +59,7 @@ static void add_quad(quadtab *qt, opcode oc, addr *result, addr *left,
 static void gen_int_const_expr(quadtab *qt, symtab *st, expr *e, addr *result);
 static void gen_var_expr(quadtab *qt, symtab *st, expr *e, addr *result);
 static void gen_binary_expr(quadtab *qt, symtab *st, expr *e, addr *result);
+static void gen_array_expr(quadtab *qt, symtab *st, expr *e, addr *result);
 static void gen_unary_expr(quadtab *qt, symtab *st, expr *e, addr *result);
 
 static void gen_expr(quadtab *qt, symtab *st, expr *e, addr *result) {
@@ -75,6 +76,9 @@ static void gen_expr(quadtab *qt, symtab *st, expr *e, addr *result) {
   case E_VAR:
     gen_var_expr(qt, st, e, result);
     break;
+  case E_ARRAY:
+    gen_array_expr(qt, st, e, result);
+    break;
   default:
     assert(false && "invalid expression tag");
   }
@@ -88,6 +92,15 @@ static void gen_int_const_expr(quadtab *qt, symtab *st, expr *e, addr *result) {
 static void gen_var_expr(quadtab *qt, symtab *st, expr *e, addr *result) {
   symbol *var = symtab_lookup(st, e->name);
   add_quad(qt, OP_MOV, result, var->addr, NULL);
+}
+
+static void gen_array_expr(quadtab *qt, symtab *st, expr *e, addr *result) {
+  
+  symbol *sym_index = gen_temp(st);
+  symbol *arr_sym = symtab_lookup(st, e->name);
+  gen_expr(qt, st, e->index, sym_index->addr);
+  add_quad(qt, OP_LMOV, result, arr_sym->addr, sym_index->addr); 
+
 }
 
 static void gen_unary_expr(quadtab *qt, symtab *st, expr *e, addr *result) {
@@ -273,12 +286,24 @@ static void gen_assign_stmt(quadtab *qt, symtab *st, stmt *s) {
     add_quad(qt, OP_MOV, lval->addr, imm_addr_new(0), NULL);
     add_quad(qt, OP_LABEL, done->addr, NULL, NULL);
     break;
+  case T_ARRAY:
   case T_INTEGER:
-    gen_expr(qt, st, s->rval, lval->addr);
-    break;
-  default:
-    assert(false && "invalid type tag");
+    gen_expr(qt, st, s->rval, lval->addr); break;
+  default: assert(false && "invalid type tag");
   }
+}
+
+static void gen_assign_expr_stmt(quadtab *qt, symtab *st, stmt *s) {
+
+ // Our lval is an array, but we don't want the value,
+ // so only eval the index
+ symbol *sym_arr = symtab_lookup(st, s->lval_expr->name);
+ symbol *sym_index = gen_temp(st);
+ gen_expr(qt, st, s->lval_expr->index, sym_index->addr);
+ symbol *sym_rval = gen_temp(st);
+ gen_expr(qt, st, s->rval_expr, sym_rval->addr);
+ add_quad(qt, OP_SMOV, sym_arr->addr, sym_rval->addr, sym_index->addr);
+
 }
 
 static void gen_write_stmt(quadtab *qt, symtab *st, stmt *s) {
@@ -379,7 +404,18 @@ static void gen_cmpd_stmt(quadtab *qt, symtab *st, stmt *s) {
 }
 
 static void gen_read_stmt(quadtab *qt, symtab *st, stmt *s) {
-  symbol *var = symtab_lookup(st, s->var->name);
+  expr *target = s->var;
+  symbol *var = symtab_lookup(st, target->name);
+
+  if (target->tag == E_ARRAY) {
+    symbol *index = gen_temp(st);
+    gen_expr(qt, st, target->index, index->addr);
+    symbol *value = gen_temp(st);
+    add_quad(qt, OP_READ, value->addr, NULL, NULL);
+    add_quad(qt, OP_SMOV, var->addr, value->addr, index->addr);
+    return;
+  }
+
   add_quad(qt, OP_READ, var->addr, NULL, NULL);
 }
 
@@ -387,6 +423,9 @@ static void gen_stmt(quadtab *qt, symtab *st, stmt *s) {
   switch (s->tag) {
   case S_ASSIGN:
     gen_assign_stmt(qt, st, s);
+    break;
+  case S_ASSIGN_EXPR:
+    gen_assign_expr_stmt(qt, st, s);
     break;
   case S_WRITE:
     gen_write_stmt(qt, st, s);
