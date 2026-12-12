@@ -44,6 +44,10 @@
 %token GE ">="
 %token NE "<>"
 %token '(' ')' ';' '+' '-' '*' '=' '<' '>'
+%token FOR "for"
+%token TO "to"
+%token DOWNTO "downto"
+%token BY "by"
 %token WHILE "while"
 %token DO "do"
 %token IF "if"
@@ -59,7 +63,7 @@
 
 %type <none> program
 %type <expr> expr simple_expr term factor rel_expr or_expr and_expr
-%type <stmt> stmt assign_stmt write_stmt writeln_stmt if_stmt while_stmt cmpd_stmt read_stmt
+%type <stmt> stmt assign_stmt write_stmt writeln_stmt if_stmt for_stmt while_stmt cmpd_stmt read_stmt
 %type <type_decl> type_decl
 %type <type> type
 %type <list> stmt_list type_decls type_decl_list id_list
@@ -105,6 +109,7 @@ stmt :
 | write_stmt
 | writeln_stmt
 | if_stmt
+| for_stmt
 | while_stmt
 | cmpd_stmt
 | read_stmt
@@ -126,6 +131,13 @@ writeln_stmt :
 if_stmt :
   "if" or_expr "then" stmt { $$ = if_stmt_new($2, $4, NULL); }
 | "if" or_expr "then" stmt "else" stmt { $$ = if_stmt_new($2, $4, $6); }
+;
+
+for_stmt :
+  "for" IDENTIFIER ":=" expr "to" expr "do" stmt { $$ = for_stmt_new(var_expr_new($2), $4, $6, int_const_expr_new(1), $8, true); }
+| "for" IDENTIFIER ":=" expr "to" expr "by" expr "do" stmt { $$ = for_stmt_new(var_expr_new($2), $4, $6, $8, $10, true); }
+| "for" IDENTIFIER ":=" expr "downto" expr "do" stmt { $$ = for_stmt_new(var_expr_new($2), $6, $4, int_const_expr_new(1), $8, false); }
+| "for" IDENTIFIER ":=" expr "downto" expr "by" expr "do" stmt { $$ = for_stmt_new(var_expr_new($2), $6, $4, $8, $10, false); }
 ;
 
 while_stmt :

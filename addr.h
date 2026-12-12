@@ -1,6 +1,7 @@
 #ifndef ADDR_H
 #define ADDR_H
 
+#include "pool.h"
 #include <stdbool.h>
 
 #define ADDR_MODES X(MEM) X(IMM) X(STK) X(LABEL)

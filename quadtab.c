@@ -1,13 +1,13 @@
-#include <string.h>
-#include <stdio.h>
-#include <stdbool.h>
-#include <gc/gc.h>
-#include <assert.h>
-#include "pool.h"
 #include "quadtab.h"
 #include "ast.h"
 #include "list.h"
+#include "pool.h"
 #include "type.h"
+#include <assert.h>
+#include <gc/gc.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <string.h>
 
 static symbol *gen_temp(symtab *st) {
   static int next = 0;
@@ -43,7 +43,8 @@ quadtab *quadtab_new() {
   return qt;
 }
 
-static void add_quad(quadtab *qt, opcode oc, addr *result, addr *left, addr *right) {
+static void add_quad(quadtab *qt, opcode oc, addr *result, addr *left,
+                     addr *right) {
   if (qt->count == qt->size) {
     qt->size = 2 * qt->size;
     qt->quads = GC_REALLOC(qt->quads, qt->size * sizeof(quad));
@@ -61,15 +62,24 @@ static void gen_binary_expr(quadtab *qt, symtab *st, expr *e, addr *result);
 static void gen_unary_expr(quadtab *qt, symtab *st, expr *e, addr *result);
 
 static void gen_expr(quadtab *qt, symtab *st, expr *e, addr *result) {
-  switch(e->tag) {
-  case E_INT_CONST: gen_int_const_expr(qt, st, e, result); break;
-  case E_BINARY: gen_binary_expr(qt, st, e, result); break;
-  case E_UNARY: gen_unary_expr(qt, st, e, result); break;
-  case E_VAR: gen_var_expr(qt, st, e, result); break;
-  default: assert(false && "invalid expression tag");
+  switch (e->tag) {
+  case E_INT_CONST:
+    gen_int_const_expr(qt, st, e, result);
+    break;
+  case E_BINARY:
+    gen_binary_expr(qt, st, e, result);
+    break;
+  case E_UNARY:
+    gen_unary_expr(qt, st, e, result);
+    break;
+  case E_VAR:
+    gen_var_expr(qt, st, e, result);
+    break;
+  default:
+    assert(false && "invalid expression tag");
   }
 }
-    
+
 static void gen_int_const_expr(quadtab *qt, symtab *st, expr *e, addr *result) {
   addr *value = imm_addr_new(e->intvalue);
   add_quad(qt, OP_MOV, result, value, NULL);
@@ -86,9 +96,14 @@ static void gen_unary_expr(quadtab *qt, symtab *st, expr *e, addr *result) {
   gen_expr(qt, st, e->rand, rand);
   opcode oc;
   switch (e->uop) {
-  case U_MINUS: oc = OP_NEG; break;
-  case U_PLUS: oc = OP_MOV; break;
-  default: assert(false && "invalid unary operator");
+  case U_MINUS:
+    oc = OP_NEG;
+    break;
+  case U_PLUS:
+    oc = OP_MOV;
+    break;
+  default:
+    assert(false && "invalid unary operator");
   }
   add_quad(qt, oc, result, rand, NULL);
 }
@@ -102,19 +117,32 @@ static void gen_binary_expr(quadtab *qt, symtab *st, expr *e, addr *result) {
   gen_expr(qt, st, e->rrand, rrand);
   opcode oc;
   switch (e->bop) {
-  case B_ADD: oc = OP_ADD; break;
-  case B_SUB: oc = OP_SUB; break;
-  case B_MUL: oc = OP_MUL; break;
-  case B_DIV: oc = OP_DIV; break;
-  case B_MOD: oc = OP_MOD; break;
-  default: assert(false && "invalid binary operator");
+  case B_ADD:
+    oc = OP_ADD;
+    break;
+  case B_SUB:
+    oc = OP_SUB;
+    break;
+  case B_MUL:
+    oc = OP_MUL;
+    break;
+  case B_DIV:
+    oc = OP_DIV;
+    break;
+  case B_MOD:
+    oc = OP_MOD;
+    break;
+  default:
+    assert(false && "invalid binary operator");
   }
   add_quad(qt, oc, result, lrand, rrand);
 }
 
-void gen_bool_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse, addr *totrue);
+void gen_bool_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse,
+                   addr *totrue);
 
-void gen_bool_rel_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse, addr *totrue) {
+void gen_bool_rel_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse,
+                       addr *totrue) {
   symbol *lsym = gen_temp(st);
   addr *lrand = mem_addr_new(lsym->name);
   symbol *rsym = gen_temp(st);
@@ -123,28 +151,42 @@ void gen_bool_rel_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse, addr *to
   gen_expr(qt, st, e->rrand, rrand);
   opcode oc;
   switch (e->bop) {
-  case B_LT: oc = OP_JLT; break;
-  case B_LE: oc = OP_JLE; break;
-  case B_GT: oc = OP_JGT; break;
-  case B_GE: oc = OP_JGE; break;
-  case B_NE: oc = OP_JNE; break;
-  case B_EQ: oc = OP_JEQ; break;
-  default: assert(false && "invalid binary operator");
+  case B_LT:
+    oc = OP_JLT;
+    break;
+  case B_LE:
+    oc = OP_JLE;
+    break;
+  case B_GT:
+    oc = OP_JGT;
+    break;
+  case B_GE:
+    oc = OP_JGE;
+    break;
+  case B_NE:
+    oc = OP_JNE;
+    break;
+  case B_EQ:
+    oc = OP_JEQ;
+    break;
+  default:
+    assert(false && "invalid binary operator");
   }
   add_quad(qt, oc, totrue, lrand, rrand);
   add_quad(qt, OP_JMP, tofalse, NULL, NULL);
 }
 
-void gen_bool_binary_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse, addr *totrue) {
+void gen_bool_binary_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse,
+                          addr *totrue) {
   symbol *maybe = gen_label(st);
   switch (e->bop) {
   case B_OR:
-    gen_bool_expr(qt, st, e->lrand, maybe->addr, totrue); 
+    gen_bool_expr(qt, st, e->lrand, maybe->addr, totrue);
     add_quad(qt, OP_LABEL, maybe->addr, NULL, NULL);
     gen_bool_expr(qt, st, e->rrand, tofalse, totrue);
     break;
   case B_AND:
-    gen_bool_expr(qt, st, e->lrand, tofalse, maybe->addr); 
+    gen_bool_expr(qt, st, e->lrand, tofalse, maybe->addr);
     add_quad(qt, OP_LABEL, maybe->addr, NULL, NULL);
     gen_bool_expr(qt, st, e->rrand, tofalse, totrue);
     break;
@@ -161,34 +203,55 @@ void gen_bool_binary_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse, addr 
   }
 }
 
-void gen_bool_unary_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse, addr *totrue) {
+void gen_bool_unary_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse,
+                         addr *totrue) {
   switch (e->uop) {
-  case U_NOT: gen_bool_expr(qt, st, e->rand, totrue, tofalse); break;
-  default: assert(false && "invalid boolean unary operator");
+  case U_NOT:
+    gen_bool_expr(qt, st, e->rand, totrue, tofalse);
+    break;
+  default:
+    assert(false && "invalid boolean unary operator");
   }
 }
 
-void gen_bool_const_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse, addr *totrue) {
+void gen_bool_const_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse,
+                         addr *totrue) {
   switch (e->boolvalue) {
-  case BL_TRUE: add_quad(qt, OP_JMP, totrue, NULL, NULL); break;
-  case BL_FALSE: add_quad(qt, OP_JMP, tofalse, NULL, NULL); break;
-  default: assert(false && "invalid boolean value");
+  case BL_TRUE:
+    add_quad(qt, OP_JMP, totrue, NULL, NULL);
+    break;
+  case BL_FALSE:
+    add_quad(qt, OP_JMP, tofalse, NULL, NULL);
+    break;
+  default:
+    assert(false && "invalid boolean value");
   }
 }
 
-void gen_bool_var_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse, addr *totrue) {
+void gen_bool_var_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse,
+                       addr *totrue) {
   symbol *sym = symtab_lookup(st, e->name);
   add_quad(qt, OP_JEQ, tofalse, sym->addr, imm_addr_new(0));
   add_quad(qt, OP_JMP, totrue, NULL, NULL);
 }
 
-void gen_bool_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse, addr *totrue) {
+void gen_bool_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse,
+                   addr *totrue) {
   switch (e->tag) {
-  case E_BOOL_CONST: gen_bool_const_expr(qt, st, e, tofalse, totrue); break;
-  case E_VAR: gen_bool_var_expr(qt, st, e, tofalse, totrue); break;
-  case E_UNARY: gen_bool_unary_expr(qt, st, e, tofalse, totrue); break;
-  case E_BINARY: gen_bool_binary_expr(qt, st, e, tofalse, totrue); break;
-  default: assert(false && "invalid expression tag");
+  case E_BOOL_CONST:
+    gen_bool_const_expr(qt, st, e, tofalse, totrue);
+    break;
+  case E_VAR:
+    gen_bool_var_expr(qt, st, e, tofalse, totrue);
+    break;
+  case E_UNARY:
+    gen_bool_unary_expr(qt, st, e, tofalse, totrue);
+    break;
+  case E_BINARY:
+    gen_bool_binary_expr(qt, st, e, tofalse, totrue);
+    break;
+  default:
+    assert(false && "invalid expression tag");
   }
 }
 
@@ -210,15 +273,18 @@ static void gen_assign_stmt(quadtab *qt, symtab *st, stmt *s) {
     add_quad(qt, OP_MOV, lval->addr, imm_addr_new(0), NULL);
     add_quad(qt, OP_LABEL, done->addr, NULL, NULL);
     break;
-  case T_INTEGER: gen_expr(qt, st, s->rval, lval->addr); break;
-  default: assert(false && "invalid type tag");
+  case T_INTEGER:
+    gen_expr(qt, st, s->rval, lval->addr);
+    break;
+  default:
+    assert(false && "invalid type tag");
   }
 }
 
 static void gen_write_stmt(quadtab *qt, symtab *st, stmt *s) {
   symbol *sym = gen_temp(st);
   gen_expr(qt, st, s->arg, sym->addr);
-  add_quad(qt, OP_PUT, NULL, sym->addr,NULL);
+  add_quad(qt, OP_PUT, NULL, sym->addr, NULL);
 }
 
 static void gen_writeln_stmt(quadtab *qt, symtab *st, stmt *s) {
@@ -236,8 +302,7 @@ static void gen_if_stmt(quadtab *qt, symtab *st, stmt *s) {
     add_quad(qt, OP_LABEL, yes->addr, NULL, NULL);
     gen_stmt(qt, st, s->ifbody);
     add_quad(qt, OP_LABEL, no->addr, NULL, NULL);
-  }
-  else {
+  } else {
     symbol *end = gen_label(st);
     gen_bool_expr(qt, st, s->iftest, no->addr, yes->addr);
     add_quad(qt, OP_LABEL, yes->addr, NULL, NULL);
@@ -248,7 +313,55 @@ static void gen_if_stmt(quadtab *qt, symtab *st, stmt *s) {
     add_quad(qt, OP_LABEL, end->addr, NULL, NULL);
   }
 }
-    
+
+static void gen_for_stmt(quadtab *qt, symtab *st, stmt *s) {
+  symbol *loop = gen_label(st);
+  symbol *done = gen_label(st);
+
+  // Evaluate the bound
+  symbol *bound = gen_temp(st);
+  if (s->going_up) {
+    gen_expr(qt, st, s->high, bound->addr);
+  } else {
+    gen_expr(qt, st, s->low, bound->addr);
+  }
+
+  // Evaluate the increment value
+  symbol *incr_sym = gen_temp(st);
+  gen_expr(qt, st, s->incr, incr_sym->addr);
+
+  // Initialize the control variable
+  symbol *control_sym = symtab_lookup(st, s->control_var->name);
+  symbol *init = gen_temp(st);
+  if (s->going_up) {
+    gen_expr(qt, st, s->low, init->addr);
+  } else {
+    gen_expr(qt, st, s->high, init->addr);
+  }
+  add_quad(qt, OP_MOV, control_sym->addr, init->addr, NULL);
+
+  add_quad(qt, OP_LABEL, loop->addr, NULL, NULL);
+
+  // Test the condition
+  if (s->going_up) {
+    add_quad(qt, OP_JGE, done->addr, control_sym->addr, bound->addr);
+  } else {
+    add_quad(qt, OP_JLE, done->addr, control_sym->addr, bound->addr);
+  }
+
+  gen_stmt(qt, st, s->body);
+
+  // Increment control variable
+  if (s->going_up) {
+    add_quad(qt, OP_ADD, control_sym->addr, control_sym->addr, incr_sym->addr);
+  } else {
+    add_quad(qt, OP_SUB, control_sym->addr, control_sym->addr, incr_sym->addr);
+  }
+
+  add_quad(qt, OP_JMP, loop->addr, NULL, NULL);
+  add_quad(qt, OP_LABEL, done->addr, NULL, NULL);
+}
+
 static void gen_while_stmt(quadtab *qt, symtab *st, stmt *s) {
   symbol *loop = gen_label(st);
   symbol *yes = gen_label(st);
@@ -266,20 +379,38 @@ static void gen_cmpd_stmt(quadtab *qt, symtab *st, stmt *s) {
 }
 
 static void gen_read_stmt(quadtab *qt, symtab *st, stmt *s) {
-  symbol* var = symtab_lookup(st, s->var->name);
+  symbol *var = symtab_lookup(st, s->var->name);
   add_quad(qt, OP_READ, var->addr, NULL, NULL);
 }
 
 static void gen_stmt(quadtab *qt, symtab *st, stmt *s) {
-  switch(s->tag) {
-  case S_ASSIGN: gen_assign_stmt(qt, st, s); break;
-  case S_WRITE: gen_write_stmt(qt, st, s); break;
-  case S_WRITELN: gen_writeln_stmt(qt, st, s); break;
-  case S_IF: gen_if_stmt(qt, st, s); break;
-  case S_WHILE: gen_while_stmt(qt, st, s); break;
-  case S_CMPD: gen_cmpd_stmt(qt, st, s); break;
-  case S_READ: gen_read_stmt(qt, st, s); break;
-  default: assert(false && "Invalid statement tag");
+  switch (s->tag) {
+  case S_ASSIGN:
+    gen_assign_stmt(qt, st, s);
+    break;
+  case S_WRITE:
+    gen_write_stmt(qt, st, s);
+    break;
+  case S_WRITELN:
+    gen_writeln_stmt(qt, st, s);
+    break;
+  case S_IF:
+    gen_if_stmt(qt, st, s);
+    break;
+  case S_FOR:
+    gen_for_stmt(qt, st, s);
+    break;
+  case S_WHILE:
+    gen_while_stmt(qt, st, s);
+    break;
+  case S_CMPD:
+    gen_cmpd_stmt(qt, st, s);
+    break;
+  case S_READ:
+    gen_read_stmt(qt, st, s);
+    break;
+  default:
+    assert(false && "Invalid statement tag");
   }
 }
 
@@ -288,7 +419,7 @@ static void gen_stmt_list(quadtab *qt, symtab *st, list *stmts) {
     gen_stmt(qt, st, car(stmts));
     stmts = cdr(stmts);
   }
-}  
+}
 
 void quadtab_gen(quadtab *qt, symtab *st, program *prog) {
   gen_stmt(qt, st, prog->body);

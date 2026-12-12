@@ -1,36 +1,35 @@
-#include <stdlib.h>
-#include <stdlib.h>
-#include <stdio.h>
-#include <stdbool.h>
-#include <gc/gc.h>
-#include <assert.h>
-#include "pool.h"
 #include "ast.h"
+#include "pool.h"
+#include <assert.h>
+#include <gc/gc.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 char *enames[] = {
 #define X(Y) #Y,
-  E_TAGS
+    E_TAGS
 #undef X
 };
 
 char *unames[] = {
 #define X(Y) #Y,
-  UOPS
+    UOPS
 #undef X
 };
 
 char *bnames[] = {
 #define X(Y) #Y,
-  BOPS
+    BOPS
 #undef X
 };
 
 char *blnames[] = {
 #define X(Y) #Y,
-  BL_VALS
+    BL_VALS
 #undef X
 };
-  
+
 extern int yylineno;
 
 expr *expr_new(etag tag) {
@@ -102,21 +101,22 @@ void print_expr(expr *e) {
   case E_UNARY:
     printf("%s,", unames[e->uop]);
     print_expr(e->rand);
-    break;    
+    break;
   case E_BINARY:
     printf("%s,", bnames[e->bop]);
     print_expr(e->lrand);
     printf(",");
     print_expr(e->rrand);
-    break;    
-  default: assert(false && "invalid expression tag");
+    break;
+  default:
+    assert(false && "invalid expression tag");
   }
   printf("]");
 }
 
 char *snames[] = {
 #define X(Y) #Y,
-  S_TAGS
+    S_TAGS
 #undef X
 };
 
@@ -151,6 +151,18 @@ stmt *if_stmt_new(expr *iftest, stmt *ifbody, stmt *elsebody) {
   s->iftest = iftest;
   s->ifbody = ifbody;
   s->elsebody = elsebody;
+  return s;
+}
+
+stmt *for_stmt_new(expr *control_var, expr *low, expr *high, expr *incr,
+                   stmt *body, bool going_up) {
+  stmt *s = stmt_new(S_FOR);
+  s->control_var = control_var;
+  s->low = low;
+  s->high = high;
+  s->incr = incr;
+  s->body = body;
+  s->going_up = going_up;
   return s;
 }
 
@@ -191,9 +203,9 @@ type_decl *type_decl_new(list *vars, type *type) {
 
 void print_stmt(stmt *s) {
   printf("[");
-  switch(s->tag) {
+  switch (s->tag) {
   case S_ASSIGN:
-    printf("ASSIGN,%s,",s->lval);
+    printf("ASSIGN,%s,", s->lval);
     print_expr(s->rval);
     printf("]");
     break;
@@ -204,7 +216,8 @@ void print_stmt(stmt *s) {
     break;
   case S_WRITELN:
     printf("WRITELN,");
-    if (s->arg != NULL) print_expr(s->arg);
+    if (s->arg != NULL)
+      print_expr(s->arg);
     printf("]");
     break;
   case S_IF:
@@ -218,6 +231,24 @@ void print_stmt(stmt *s) {
     }
     printf("]");
     break;
+  case S_FOR:
+    printf("FOR,");
+    print_expr(s->control_var);
+    printf(",");
+    print_expr(s->low);
+    printf(",");
+    print_expr(s->high);
+    printf(",");
+    print_expr(s->incr);
+    printf(",");
+    print_stmt(s->body);
+    printf(",");
+    if (s->going_up) {
+      printf("up]");
+    } else {
+      printf("down]");
+    }
+    break;
   case S_WHILE:
     printf("WHILE,");
     print_expr(s->whiletest);
@@ -227,7 +258,7 @@ void print_stmt(stmt *s) {
     break;
   case S_CMPD:
     printf("CMPD,");
-    print_list(s->cmpdbody, (void (*)(void *)) print_stmt);
+    print_list(s->cmpdbody, (void (*)(void *))print_stmt);
     printf("]");
     break;
   case S_READ:
@@ -239,17 +270,13 @@ void print_stmt(stmt *s) {
   }
 }
 
-void print_type(type *t) {
-  printf("%s", tnames[t->tag]);
-}
+void print_type(type *t) { printf("%s", tnames[t->tag]); }
 
-void print_string(string s) {
-  printf("%s", s);
-}
+void print_string(string s) { printf("%s", s); }
 
 void print_type_decl(type_decl *decl) {
   printf("[TYPE_DECL,");
-  print_list(decl->vars, (void (*)(void *)) print_string);
+  print_list(decl->vars, (void (*)(void *))print_string);
   printf(",");
   print_type(decl->type);
   printf("]");
@@ -258,6 +285,6 @@ void print_type_decl(type_decl *decl) {
 void print_program(program *p) {
   printf("[PROGRAM,");
   printf("%s,\n", p->name);
-  print_list(p->type_decls, (void (*)(void *)) print_type_decl);
+  print_list(p->type_decls, (void (*)(void *))print_type_decl);
   print_stmt(p->body);
-} 
+}
