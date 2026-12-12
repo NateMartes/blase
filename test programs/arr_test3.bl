@@ -1,0 +1,21 @@
+program arrays;
+var
+  foo[10] of integer;
+  bar[10] of integer;
+  i: integer;
+begin
+  i := 0;
+  while (i < 10) do
+  begin
+    foo[i] := i;
+    bar[i] := foo[i] + 1;
+    i := i + 1
+  end;
+  i := 0;
+  while (i < 10) do
+  begin
+    write(foo[i]);
+    writeln(bar[i]);
+    i := i + 1
+  end
+end.

@@ -43,8 +43,18 @@ static void gen_prologue() {
 
 static void allocate_variable(string name, symbol *sym) {
   if (sym->type->tag != T_LABEL) {
-    int len = strlen(name);
-    printf("%-s:%*s%s\n", name, (int) (7 - len), "", ".quad 0");
+
+    if (sym->type->tag == T_ARRAY) {
+
+      int arr_len = sym->type->size;
+      int len = strlen(name);
+      // Arrays are ints (bools included) so 8 works here
+      printf("%-s:%*s.fill %d, 8\n", name, (int) (7 - len), "", arr_len);
+	
+    } else {
+      int len = strlen(name);
+      printf("%-s:%*s%s\n", name, (int) (7 - len), "", ".quad 0");
+    }
   }
 }
 
@@ -195,6 +205,67 @@ static void gen_read(quad *q) {
   emit1("bl", "scanf");
 }
 
+static void gen_lmov(quad *q) {
+/*
+ *   switch (q->result->mode) {
+  case A_MEM:
+    emit2("adr", "x9", q->result->rand);
+    break;
+  default:
+    assert(false && "invalid address mode for binary operator result");
+  }
+  switch (q->left->mode) {
+  case A_MEM:
+    emit2("adr", "x10", q->left->rand);
+    emit2("ldr", "x10", "[x10]");
+    break;
+  case A_IMM:
+    emit2imm("ldr", "x10", q->left->rand);
+    break;
+  default:
+    assert(false && "invalid address mode for unary operator left operand");
+  }
+  emit2("str", "x10", "[x9]");
+ */
+
+ emit2("adr", "x10", q->left->rand);
+ emit2("adr", "x11", q->right->rand);
+ emit2("ldr", "x11", "[x11]");
+ emit2("ldr", "x10", "[x10, x11, lsl #3]");
+
+ switch (q->result->mode) {
+    case A_MEM:
+      emit2("adr", "x12", q->result->rand);
+      break;
+    default:
+      assert(false && "invalid address mode for smov result operand");
+ }
+
+ emit2("str", "x10", "[x12]");
+
+}
+
+static void gen_smov(quad *q) {
+
+  emit2("adr", "x10", q->result->rand);
+  emit2("adr", "x11", q->right->rand);
+  emit2("ldr", "x11", "[x11]");
+
+  switch (q->left->mode) {
+    case A_MEM:
+      emit2("adr", "x12", q->left->rand);
+      emit2("ldr", "x12", "[x12]");
+      break;
+    case A_IMM:
+      emit2imm("ldr", "x12", q->left->rand);
+      break;
+    default:
+      assert(false && "invalid address mode for smov result operand");
+  }
+
+  emit2("str", "x12", "[x10, x11, lsl #3]");
+}
+
 static void gen_quad(quad *q) {
   switch(q->opcode) {
   case OP_LABEL: gen_label(q); break;
@@ -210,6 +281,8 @@ static void gen_quad(quad *q) {
     case OP_PUTLN: gen_putln(q);  break;
     case OP_MOV:   gen_mov(q);    break;
     case OP_READ:  gen_read(q);   break;
+    case OP_LMOV:  gen_lmov(q);   break;
+    case OP_SMOV: gen_smov(q);    break;
     case OP_NOOP: break;
     default:       assert(false && "invalid opcode");
     }

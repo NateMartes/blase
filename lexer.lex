@@ -38,6 +38,7 @@ while         { return WHILE; }
 do            { return DO; }
 begin         { return BEEGIN; }
 end           { return END; }
+of            { return OF; }
 read          { return READ; }
 program       { return PROGRAM; }
 integer       { return INTEGER; }
@@ -49,7 +50,7 @@ var           { return VAR; }
 "<>"          { return NE; }
 {identifier}  { yylval.string = intern(yytext); return IDENTIFIER; }
 {int_const}   { yylval.constant = atol(yytext); return INT_CONST; }
-[+-;:()*<>=.] { return *yytext; }
+[+-;:()*<>=.\[\]] { return *yytext; }
 .             { fprintf(stderr, "Unrecognized character: %c\n", *yytext); }
 
 %%

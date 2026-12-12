@@ -1,0 +1,19 @@
+program arrays;
+var
+  values[6] of integer;
+  even[6] of boolean;
+  counters[2] of integer;
+  i: integer;
+begin
+  for i := 0 to 6 do
+  begin
+    values[i] := i * i;
+    even[i] := (i mod 2) = 0
+  end;
+  counters[0] := 1;
+  for counters[counters[0]] := 0 to 6 do
+  begin
+    i := counters[1];
+    if even[i] then writeln(values[i])
+  end
+end.

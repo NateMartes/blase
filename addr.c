@@ -47,6 +47,12 @@ addr *lab_addr_new(string label) {
   return a;
 }
 
+addr *array_addr_new(string name) {
+  addr *a = addr_new(A_ARRAY);
+  a->rand = name;
+  return a;
+}
+
 string addr_tostr(addr *a) {
   return a->rand;
 }

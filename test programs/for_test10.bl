@@ -2,6 +2,7 @@ program x;
 var
  y: integer;
  z: integer;
+ x: integer;
 begin
   y := 5;
   z := 2;

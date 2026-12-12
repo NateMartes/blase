@@ -56,14 +56,15 @@
 %token BEEGIN "begin"
 %token END "end"
 %token READ "read"
+%token OF "of"
 %token PROGRAM "program"
 %token INTEGER "integer"
 %token BOOLEAN "boolean"
 %token VAR "var"
 
 %type <none> program
-%type <expr> expr simple_expr term factor rel_expr or_expr and_expr
-%type <stmt> stmt assign_stmt write_stmt writeln_stmt if_stmt for_stmt while_stmt cmpd_stmt read_stmt
+%type <expr> expr simple_expr term factor rel_expr or_expr and_expr for_control
+%type <stmt> stmt assign_stmt write_stmt writeln_stmt if_stmt for_stmt while_stmt cmpd_stmt read_stmt assign_expr_stmt
 %type <type_decl> type_decl
 %type <type> type
 %type <list> stmt_list type_decls type_decl_list id_list
@@ -81,12 +82,13 @@ type_decls :
 ;
 
 type_decl_list :
-  type_decl type_decl_list { $$ = cons($1, $2); }
-| type_decl                { $$ = cons($1, NULL); }
+  type_decl type_decl_list     { $$ = cons($1, $2); }
+| type_decl                    { $$ = cons($1, NULL); }
 ;
 
 type_decl :
   id_list ':' type ';' { $$ = type_decl_new($1, $3); }
+| IDENTIFIER '[' INT_CONST ']' OF type ';' { $$ = type_decl_arr_new($1, type_arr_new($3, $6)); }
 ;
 
 id_list :
@@ -96,7 +98,7 @@ id_list :
 
 type :
   INTEGER { $$ = type_new(T_INTEGER); }
-| BOOLEAN { $$ = type_new(T_BOOLEAN); }
+| BOOLEAN { $$ = type_new(T_BOOLEAN); } 
 ;
 
 stmt_list :
@@ -106,6 +108,7 @@ stmt_list :
 
 stmt :
   assign_stmt
+| assign_expr_stmt
 | write_stmt
 | writeln_stmt
 | if_stmt
@@ -117,6 +120,10 @@ stmt :
 
 assign_stmt :
   IDENTIFIER ":=" expr { $$ = assign_stmt_new($1, $3); }
+;
+
+assign_expr_stmt:
+ IDENTIFIER '[' expr ']' ":=" expr { $$ = assign_expr_stmt_new(var_array_expr_new($1, $3), $6); } 
 ;
 
 write_stmt :
@@ -134,10 +141,15 @@ if_stmt :
 ;
 
 for_stmt :
-  "for" IDENTIFIER ":=" expr "to" expr "do" stmt { $$ = for_stmt_new(var_expr_new($2), $4, $6, int_const_expr_new(1), $8, true); }
-| "for" IDENTIFIER ":=" expr "to" expr "by" expr "do" stmt { $$ = for_stmt_new(var_expr_new($2), $4, $6, $8, $10, true); }
-| "for" IDENTIFIER ":=" expr "downto" expr "do" stmt { $$ = for_stmt_new(var_expr_new($2), $6, $4, int_const_expr_new(1), $8, false); }
-| "for" IDENTIFIER ":=" expr "downto" expr "by" expr "do" stmt { $$ = for_stmt_new(var_expr_new($2), $6, $4, $8, $10, false); }
+  "for" for_control ":=" expr "to" expr "do" stmt { $$ = for_stmt_new($2, $4, $6, int_const_expr_new(1), $8, true); }
+| "for" for_control ":=" expr "to" expr "by" expr "do" stmt { $$ = for_stmt_new($2, $4, $6, $8, $10, true); }
+| "for" for_control ":=" expr "downto" expr "do" stmt { $$ = for_stmt_new($2, $6, $4, int_const_expr_new(1), $8, false); }
+| "for" for_control ":=" expr "downto" expr "by" expr "do" stmt { $$ = for_stmt_new($2, $6, $4, $8, $10, false); }
+;
+
+for_control :
+  IDENTIFIER              { $$ = var_expr_new($1); }
+| IDENTIFIER '[' expr ']' { $$ = var_array_expr_new($1, $3); }
 ;
 
 while_stmt :
@@ -149,7 +161,8 @@ cmpd_stmt :
 ;
 
 read_stmt :
-  "read" '(' IDENTIFIER ')' { $$ = read_stmt_new(var_expr_new($3)); }
+  "read" '(' IDENTIFIER ')'              { $$ = read_stmt_new(var_expr_new($3)); }
+| "read" '(' IDENTIFIER '[' expr ']' ')' { $$ = read_stmt_new(var_array_expr_new($3, $5)); }
 ;
 
 expr :
@@ -204,12 +217,13 @@ un_op :
 ;
 
 factor :
-  IDENTIFIER   { $$ = var_expr_new($1); }
-| INT_CONST     { $$ = int_const_expr_new($1); }
-| TRUE         { $$ = bool_const_expr_new(BL_TRUE); }
-| FALSE        { $$ = bool_const_expr_new(BL_FALSE); }
-| un_op factor { $$ = unary_expr_new($1, $2); }
-| '(' expr ')' { $$ = $2; }
+  IDENTIFIER              { $$ = var_expr_new($1); }
+| IDENTIFIER '[' expr ']' { $$ = var_array_expr_new($1, $3); }
+| INT_CONST               { $$ = int_const_expr_new($1); }
+| TRUE                    { $$ = bool_const_expr_new(BL_TRUE); }
+| FALSE                   { $$ = bool_const_expr_new(BL_FALSE); }
+| un_op factor            { $$ = unary_expr_new($1, $2); }
+| '(' expr ')'            { $$ = $2; }
 ;  
 
 empty :

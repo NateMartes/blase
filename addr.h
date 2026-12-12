@@ -4,7 +4,7 @@
 #include "pool.h"
 #include <stdbool.h>
 
-#define ADDR_MODES X(MEM) X(IMM) X(STK) X(LABEL)
+#define ADDR_MODES X(MEM) X(IMM) X(STK) X(LABEL) X(ARRAY)
 
 typedef enum {
 #define X(Y) A_##Y,
@@ -26,6 +26,7 @@ addr *mem_addr_new(string mem);
 addr *imm_addr_new(int imm);
 addr *stk_addr_new(int stk);
 addr *lab_addr_new(string label);
+addr *arr_addr_new(string name);
 char *addr_tostr(addr *a);
 
 #endif

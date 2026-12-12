@@ -6,7 +6,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define E_TAGS X(INT_CONST) X(BOOL_CONST) X(VAR) X(BINARY) X(UNARY)
+#define E_TAGS X(INT_CONST) X(BOOL_CONST) X(VAR) X(BINARY) X(UNARY) X(ARRAY)
 
 typedef enum {
 #define X(Y) E_##Y,
@@ -61,6 +61,7 @@ typedef struct expr {
     };
     struct {
       string name;
+      struct expr *index;
     };
     struct {
       uop uop;
@@ -77,18 +78,27 @@ typedef struct expr {
 expr *int_const_expr_new(int64_t value);
 expr *bool_const_expr_new(boolval value);
 expr *var_expr_new(string name);
+expr *var_array_expr_new(string name, expr *index);
 expr *unary_expr_new(uop uop, expr *rand);
 expr *binary_expr_new(bop bop, expr *lrand, expr *rrand);
 void print_expr(expr *e);
 
-#define S_TAGS                                                                 \
-  X(ASSIGN) X(WRITE) X(WRITELN) X(IF) X(FOR) X(WHILE) X(CMPD) X(READ)
+#define S_TAGS \
+	X(ASSIGN) X(ASSIGN_EXPR) X(WRITE) X(WRITELN) X(IF) X(FOR) X(WHILE) X(CMPD) X(READ)
 
 typedef enum {
 #define X(Y) S_##Y,
   S_TAGS
 #undef X
 } stag;
+
+#define D_TAGS X(VARS) X(ARRAY)
+
+typedef enum {
+ #define X(Y) D_##Y,
+   D_TAGS
+ #undef X
+} dtag;
 
 typedef struct list {
   void *car;
@@ -109,6 +119,11 @@ typedef struct stmt {
     struct {
       string lval;
       expr *rval;
+    };
+    // assignment expression
+    struct {
+      expr *lval_expr;
+      expr *rval_expr;
     };
     // write or writeln
     struct {
@@ -152,8 +167,16 @@ typedef struct {
 } program;
 
 typedef struct {
-  list *vars;
+  dtag tag;
   type *type;
+  union {
+    struct {
+      list *vars;
+    };
+    struct {
+      string name;
+    };
+  };	  
   int lineno;
 } type_decl;
 
@@ -162,7 +185,9 @@ void print_stmt_list(list *lst);
 void print_program(program *p);
 program *program_new(string name, list *type_decls, stmt *body);
 type_decl *type_decl_new(list *vars, type *type);
+type_decl *type_decl_arr_new(string name, type *type);
 stmt *assign_stmt_new(string lval, expr *rval);
+stmt *assign_expr_stmt_new(expr *lval, expr *rval);
 stmt *write_stmt_new(expr *arg);
 stmt *writeln_stmt_new(expr *arg);
 stmt *if_stmt_new(expr *iftest, stmt *ifbody, stmt *elsebody);

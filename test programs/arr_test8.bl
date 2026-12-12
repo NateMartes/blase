@@ -1,0 +1,7 @@
+program arrays;
+var
+  i: boolean;
+  foo[462] of boolean;
+begin
+  foo[22] := true
+end.
