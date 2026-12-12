@@ -1,0 +1,19 @@
+program x;
+var
+ x: integer;
+ y: integer;
+ z: integer;
+begin
+  x := 1;
+  y := 5;
+  z := 2;
+  for x := y + y downto y + z by x do
+  begin
+    y := y + 1;
+    z := z + 1;
+    writeln(x);
+    writeln(y);
+    writeln(z);
+    writeln()
+  end
+end.

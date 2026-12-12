@@ -1,0 +1,9 @@
+program x;
+var
+ x: integer;
+ y: integer;
+begin
+  y := 0;
+  for x := 10 to 20 do
+    writeln(x + y)
+end.
