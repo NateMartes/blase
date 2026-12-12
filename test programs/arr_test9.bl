@@ -1,0 +1,20 @@
+program arrays;
+var
+  foo[10] of boolean;
+  i: integer;
+  n: integer;
+begin
+  i := 0;
+  n := 10;
+  while (i < n) do
+  begin
+    if (i mod 2) = 0 then foo[i] := true else foo[i] := false;
+    i := i + 1
+  end;
+  i := 0;
+  while (i < n) do
+  begin
+    if foo[i] and true then writeln(i);
+    i := i + 1
+  end
+end.

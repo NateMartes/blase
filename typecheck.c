@@ -131,7 +131,7 @@ static type *typecheck_array_expr(symtab *st, expr *e) {
     error = true;
   }
 
-  symbol* sym = symtab_lookup(st, e->name); 
+  symbol* sym = symtab_lookup(st, e->name);
   return type_new(sym->type->subtype->tag);
 }
 

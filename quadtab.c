@@ -248,6 +248,13 @@ void gen_bool_var_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse,
   add_quad(qt, OP_JMP, totrue, NULL, NULL);
 }
 
+void gen_bool_array_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse, addr *totrue) {
+  symbol *tmp = gen_temp(st);
+  gen_array_expr(qt, st, e, tmp->addr);
+  add_quad(qt, OP_JEQ, tofalse, tmp->addr, imm_addr_new(0));
+  add_quad(qt, OP_JMP, totrue, NULL, NULL);
+}
+
 void gen_bool_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse,
                    addr *totrue) {
   switch (e->tag) {
@@ -262,6 +269,9 @@ void gen_bool_expr(quadtab *qt, symtab *st, expr *e, addr *tofalse,
     break;
   case E_BINARY:
     gen_bool_binary_expr(qt, st, e, tofalse, totrue);
+    break;
+  case E_ARRAY:
+    gen_bool_array_expr(qt, st, e, tofalse, totrue);
     break;
   default:
     assert(false && "invalid expression tag");
@@ -301,9 +311,22 @@ static void gen_assign_expr_stmt(quadtab *qt, symtab *st, stmt *s) {
  symbol *sym_index = gen_temp(st);
  gen_expr(qt, st, s->lval_expr->index, sym_index->addr);
  symbol *sym_rval = gen_temp(st);
- gen_expr(qt, st, s->rval_expr, sym_rval->addr);
- add_quad(qt, OP_SMOV, sym_arr->addr, sym_rval->addr, sym_index->addr);
 
+ if (sym_arr->type->subtype->tag == T_BOOLEAN) {
+    symbol *no = gen_label(st);
+    symbol *yes = gen_label(st);
+    symbol *done = gen_label(st);
+    gen_bool_expr(qt, st, s->rval_expr, no->addr, yes->addr);
+    add_quad(qt, OP_LABEL, yes->addr, NULL, NULL);
+    add_quad(qt, OP_SMOV, sym_arr->addr, imm_addr_new(1), sym_index->addr);
+    add_quad(qt, OP_JMP, done->addr, NULL, NULL);
+    add_quad(qt, OP_LABEL, no->addr, NULL, NULL);
+    add_quad(qt, OP_SMOV, sym_arr->addr, imm_addr_new(0), sym_index->addr);
+    add_quad(qt, OP_LABEL, done->addr, NULL, NULL);
+ } else {
+   gen_expr(qt, st, s->rval_expr, sym_rval->addr);
+   add_quad(qt, OP_SMOV, sym_arr->addr, sym_rval->addr, sym_index->addr);
+ }
 }
 
 static void gen_write_stmt(quadtab *qt, symtab *st, stmt *s) {

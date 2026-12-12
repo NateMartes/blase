@@ -206,12 +206,41 @@ static void gen_read(quad *q) {
 }
 
 static void gen_lmov(quad *q) {
+/*
+ *   switch (q->result->mode) {
+  case A_MEM:
+    emit2("adr", "x9", q->result->rand);
+    break;
+  default:
+    assert(false && "invalid address mode for binary operator result");
+  }
+  switch (q->left->mode) {
+  case A_MEM:
+    emit2("adr", "x10", q->left->rand);
+    emit2("ldr", "x10", "[x10]");
+    break;
+  case A_IMM:
+    emit2imm("ldr", "x10", q->left->rand);
+    break;
+  default:
+    assert(false && "invalid address mode for unary operator left operand");
+  }
+  emit2("str", "x10", "[x9]");
+ */
 
  emit2("adr", "x10", q->left->rand);
  emit2("adr", "x11", q->right->rand);
  emit2("ldr", "x11", "[x11]");
  emit2("ldr", "x10", "[x10, x11, lsl #3]");
- emit2("adr", "x12", q->result->rand);
+
+ switch (q->result->mode) {
+    case A_MEM:
+      emit2("adr", "x12", q->result->rand);
+      break;
+    default:
+      assert(false && "invalid address mode for smov result operand");
+ }
+
  emit2("str", "x10", "[x12]");
 
 }
@@ -221,9 +250,19 @@ static void gen_smov(quad *q) {
   emit2("adr", "x10", q->result->rand);
   emit2("adr", "x11", q->right->rand);
   emit2("ldr", "x11", "[x11]");
-  
-  emit2("adr", "x12", q->left->rand);
-  emit2("ldr", "x12", "[x12]");
+
+  switch (q->left->mode) {
+    case A_MEM:
+      emit2("adr", "x12", q->left->rand);
+      emit2("ldr", "x12", "[x12]");
+      break;
+    case A_IMM:
+      emit2imm("ldr", "x12", q->left->rand);
+      break;
+    default:
+      assert(false && "invalid address mode for smov result operand");
+  }
+
   emit2("str", "x12", "[x10, x11, lsl #3]");
 }
 
