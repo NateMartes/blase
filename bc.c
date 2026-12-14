@@ -1,3 +1,5 @@
+// In collaboration of Nathaniel Martes and Dhruv Patel
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
