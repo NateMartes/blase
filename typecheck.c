@@ -159,7 +159,10 @@ static void typecheck_stmt(symtab *st, stmt *s);
 static void typecheck_assign_stmt(symtab *st, stmt *s) {
   type *t = typecheck_expr(st, s->rval);
   symbol *sym = symtab_lookup(st, s->lval);
-  if (t->tag != sym->type->tag) {
+  if (t->tag == T_ARRAY) {
+    fprintf(stderr, "Cannot re-assign an array at line %d\n", s->lineno);
+    error = true;
+  } else if (t->tag != sym->type->tag) {
     fprintf(stderr, "type mismatch at line %d\n", s->lineno);
     error = true;
   }
